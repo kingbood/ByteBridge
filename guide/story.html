@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru" class="dark guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#060911">
+<title>Как читать паспорт · ByteBridge</title>
+<!--STYLE--><!--GUIDE-->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIgMTEyIj48cmVjdCB3aWR0aD0iMTEyIiBoZWlnaHQ9IjExMiIgcng9IjE4IiBmaWxsPSIjZmZmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNiAxOSkiIGZpbGw9IiMxZjczYzIiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01MSAwKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTIgMUg3N0EyMCAyMCAwIDAgMSA5MCAzNkEyMSAyMSAwIDAgMSA3NyA3M0g1MlpNNjIgMTFWMzFINzdBMTAgMTAgMCAwIDAgNzcgMTFaTTYyIDQyVjYzSDc3QTEwLjUgMTAuNSAwIDAgMCA3NyA0MloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01MiAxSDc3QTIwIDIwIDAgMCAxIDkwIDM2QTIxIDIxIDAgMCAxIDc3IDczSDUyWk02MiAxMVYzMUg3N0ExMCAxMCAwIDAgMCA3NyAxMVpNNjIgNDJWNjNINzdBMTAuNSAxMC41IDAgMCAwIDc3IDQyWiIvPjwvZz48L3N2Zz4="></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="g-top" role="banner">
+  <a class="g-brand" href="./?v=0.8.0#home"><span id="brandmark"></span>ByteBridge</a>
+  <div class="g-tools">
+    <button id="motion" aria-label="Остановить анимацию"><i data-icon="pause"></i><i data-icon="play" hidden></i></button>
+    <button class="g-menu" aria-label="Содержание" data-sheet="contents"><i data-icon="list"></i>Содержание</button>
+    <a class="g-exit" href="./?v=0.8.0#home">На сайт <i data-icon="exit"></i></a>
+  </div>
+</div>
+<main id="story">
+<section class="scene g-first" id="intro" aria-labelledby="heading-1">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>01 / 09</em> Гид покупателя</div>
+      <h1 class="display" id="heading-1"><span>Как читать</span>паспорт</h1>
+      <p class="lead">Сначала проверьте модель, дату и результат. Затем посмотрите, какой объём памяти удалось проверить, как менялась температура и какие показатели остались неизвестными.</p>
+      <a class="g-start" href="#condition">Разобрать оценку <i data-icon="down"></i></a>
+    </div>
+    <div class="demo-wrap">
+      <canvas id="orbit" aria-hidden="true"></canvas>
+      <div class="rightcol" id="sample"></div>
+      <div class="g-hint"><i data-icon="pointer"></i>Нажимайте на строки паспорта</div>
+    </div>
+  </div>
+</section>
+<section class="scene reverse g-ratings" id="condition" aria-labelledby="heading-2">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>02 / 09</em> Шкала BB-1</div>
+      <h2 class="display" id="heading-2"><span>Как получаются</span>класс и звёзды</h2>
+      <p class="lead">Оценка описывает одну проверку на конкретном компьютере. Нажмите на <a href="#intro" id="show-stars">звёзды в паспорте</a>, чтобы увидеть исходные 100 баллов, вычеты и ограничения.</p>
+      <div class="grades" role="group" aria-label="Выберите класс для просмотра звёзд">
+        <button data-lit="5" aria-pressed="true"><b>A</b><span class="star-set" aria-hidden="true"></span><strong>90–100</strong><span>Высокий результат в рамках профиля.</span></button>
+        <button data-lit="4" aria-pressed="false"><b>B</b><span class="star-set" aria-hidden="true"></span><strong>80–89</strong><span>Небольшие вычеты или ограничения проверки.</span></button>
+        <button data-lit="3" aria-pressed="false"><b>C</b><span class="star-set" aria-hidden="true"></span><strong>60–79</strong><span>Уточните причину снижения балла и объём проверки.</span></button>
+        <button data-lit="2" aria-pressed="false"><b>D</b><span class="star-set" aria-hidden="true"></span><strong>40–59</strong><span>Существенные отклонения. Запросите повторный тест.</span></button>
+        <button data-lit="1" aria-pressed="false"><b>F</b><span class="star-set" aria-hidden="true"></span><strong>0–39</strong><span>Очень низкий результат. Выясните причину до покупки.</span></button>
+      </div>
+      <button class="g-link" data-sheet="formula">Как считаются вычеты <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="6" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware" id="gpu" aria-labelledby="heading-3">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>03 / 09</em> GPU <span>·</span> 15 минут</div>
+      <p class="g-topic">Что влияет на оценку каждой детали</p>
+      <h2 class="display" id="heading-3">Видеокарта</h2>
+      <p class="lead">Тестер сверяет память до и после прогрева. Между проверками карта вычисляет данные в OpenCL и дважды рисует каждый 3D-кадр в DirectX 11.</p>
+      <p class="sub">В паспорте откройте строку DirectX 11, чтобы увидеть количество проверенных пар кадров и ошибки.</p>
+      <dl class="stats">
+        <div><dt>проходов VRAM</dt><dd>12 + 12</dd></div>
+        <div><dt>порог Hotspot</dt><dd>92 °C</dd></div>
+        <div><dt>порог памяти</dt><dd>88 °C</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="gpu-rules">Этапы теста <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="0" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware reverse" id="cpu" aria-labelledby="heading-4">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>04 / 09</em> CPU <span>·</span> 15 минут</div>
+      <h2 class="display" id="heading-4">Процессор</h2>
+      <p class="lead">Тестер постепенно нагружает ядра. Он сверяет хеши SHA-256, вычисления с плавающей точкой и произведения целых чисел.</p>
+      <p class="sub">Посмотрите, насколько изменилась скорость под нагрузкой и сколько градусов осталось до остановки.</p>
+      <dl class="stats">
+        <div><dt>сверка хешей</dt><dd>SHA-256</dd></div>
+        <div><dt>вычисления</dt><dd>FP32 · INT</dd></div>
+        <div><dt>верхний порог</dt><dd>82 °C</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="cpu-rules">Как проверяют CPU <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="1" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware" id="ram" aria-labelledby="heading-5">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>05 / 09</em> RAM <span>·</span> 15 минут</div>
+      <h2 class="display" id="heading-5"><span>Оперативная</span> память</h2>
+      <p class="lead">Тестер записывает в свободную память известные данные и читает их обратно. Каждое несовпадение учитывается.</p>
+      <p class="sub">Сравните буфер с полным объёмом ОЗУ. Повторные проходы проверяют ту же область. Если датчик модуля недоступен, максимум составляет 89 баллов.</p>
+      <dl class="stats">
+        <div><dt>проходов минимум</dt><dd>12</dd></div>
+        <div><dt>порог DIMM</dt><dd>65 °C</dd></div>
+        <div><dt>допустимых ошибок</dt><dd>0</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="ram-rules">Объём и ограничения <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="2" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware reverse" id="mb" aria-labelledby="heading-6">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>06 / 09</em> MB <span>·</span> Без нагрузки</div>
+      <h2 class="display" id="heading-6"><span>Материнская</span> плата</h2>
+      <p class="lead">Windows сообщает версию BIOS и состояние подключённых устройств. Тестер ищет ошибки в пяти группах контроллеров.</p>
+      <p class="sub">Даже при идеальном результате нужно осмотреть сокет и проверить нужные порты вручную. Поэтому высший доступный класс здесь — B.</p>
+      <dl class="stats">
+        <div><dt>групп устройств</dt><dd>5</dd></div>
+        <div><dt>баллов максимум</dt><dd>85</dd></div>
+        <div><dt>при нехватке данных</dt><dd>75</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="mb-rules">Что видно в Windows <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="3" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware" id="ssd" aria-labelledby="heading-7">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>07 / 09</em> SSD <span>·</span> До 1 минуты</div>
+      <h2 class="display" id="heading-7"><span>Твердотельный</span> накопитель</h2>
+      <p class="lead">Сначала проверьте, сколько ресурса израсходовано по данным контроллера. Затем посмотрите на предупреждения SMART, ошибки и температуру.</p>
+      <p class="sub">Тестер читает выборку с диска. Только с согласия владельца он дополнительно записывает и сверяет временный файл.</p>
+      <dl class="stats">
+        <div><dt>выборка</dt><dd>128 МиБ</dd></div>
+        <div><dt>пробный файл</dt><dd>64 МиБ</dd></div>
+        <div><dt>верхний порог</dt><dd>60 °C</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="ssd-rules">Как учитывается износ <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="4" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene hardware reverse" id="hdd" aria-labelledby="heading-8">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>08 / 09</em> HDD <span>·</span> До 2 минут</div>
+      <h2 class="display" id="heading-8">Жёсткий диск</h2>
+      <p class="lead">Тестер читает SMART и проверяет 256 участков диска без записи. Для оценки нужны нулевые счётчики переназначенных и ожидающих секторов.</p>
+      <p class="sub">Проверьте задержки и долю прочитанных данных. Для более широкого охвата в клиенте есть отдельное последовательное чтение.</p>
+      <dl class="stats">
+        <div><dt>выборка</dt><dd>256 МиБ</dd></div>
+        <div><dt>операций записи</dt><dd>0</dd></div>
+        <div><dt>верхний порог</dt><dd>48 °C</dd></div>
+      </dl>
+      <button class="g-link" data-sheet="hdd-rules">Как читать SMART <i data-icon="plus"></i></button>
+    </div>
+    <div class="stage" data-model="5" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="scene g-last" id="trust" aria-labelledby="heading-9">
+  <div class="g-wrap">
+    <div class="g-copy">
+      <div class="eyebrow"><em>09 / 09</em> Памятка</div>
+      <h2 class="display" id="heading-9"><span>Перед</span>покупкой</h2>
+      <p class="lead">Паспорт показывает, как деталь прошла конкретный тест. Даже пять звёзд не гарантируют будущую исправность.</p>
+      <div class="links">
+        <button class="g-link" data-sheet="score">Полнота данных <i data-icon="plus"></i></button>
+        <button class="g-link" data-sheet="safety">Когда тест останавливается <i data-icon="plus"></i></button>
+        <button class="g-link" data-sheet="sources">Методика и источники <i data-icon="plus"></i></button>
+      </div>
+    </div>
+    <div class="g-check">
+      <div class="eyebrow"><em>Проверено</em> <output>0 / 3</output></div>
+      <label><input type="checkbox"><i data-icon="check"></i><span><b>Сверить данные</b>Сравните модель, объём, дату и фотографии с описанием. Уточните у продавца, что осталось без проверки.</span></label>
+      <label><input type="checkbox"><i data-icon="check"></i><span><b>Проверить источник</b>Локальный отчёт хранится в браузере. Серверная подпись подтверждает сохранность отчёта, но данные поступают с компьютера продавца.</span></label>
+      <label><input type="checkbox"><i data-icon="check"></i><span><b>После получения</b>Повторите тест из заказа. Если отпечаток недоступен, сверьте маркировку и фотографии вручную.</span></label>
+      <a class="g-start" href="./?v=0.8.0#home">Перейти на ByteBridge <i data-icon="exit"></i></a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="g-bottom">
+  <a class="g-next" href="#condition"><i data-icon="down"></i><span>Листайте вниз</span></a>
+  <div class="rail" role="navigation" aria-label="Разделы инструкции">
+    <a href="#intro" aria-label="Как читать паспорт" title="Как читать паспорт">Паспорт</a>
+    <a href="#condition" aria-label="Как получаются класс и звёзды" title="Как получаются класс и звёзды">Оценка</a>
+    <a href="#gpu" aria-label="Видеокарта" title="Видеокарта">GPU</a>
+    <a href="#cpu" aria-label="Процессор" title="Процессор">CPU</a>
+    <a href="#ram" aria-label="Оперативная память" title="Оперативная память">RAM</a>
+    <a href="#mb" aria-label="Материнская плата" title="Материнская плата">MB</a>
+    <a href="#ssd" aria-label="Твердотельный накопитель" title="Твердотельный накопитель">SSD</a>
+    <a href="#hdd" aria-label="Жёсткий диск" title="Жёсткий диск">HDD</a>
+    <a href="#trust" aria-label="Перед покупкой" title="Перед покупкой">Покупка</a>
+  </div>
+</div>
+<div class="sheets">
+<div class="sheet" id="contents">
+  <div class="sheet-top"><h2>Содержание</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><div class="g-index"><a href="#intro"><em>01</em>Как читать паспорт<i data-icon="arrow"></i></a><a href="#condition"><em>02</em>Как получаются класс и звёзды<i data-icon="arrow"></i></a><a href="#gpu"><em>03</em>Видеокарта<i data-icon="arrow"></i></a><a href="#cpu"><em>04</em>Процессор<i data-icon="arrow"></i></a><a href="#ram"><em>05</em>Оперативная память<i data-icon="arrow"></i></a><a href="#mb"><em>06</em>Материнская плата<i data-icon="arrow"></i></a><a href="#ssd"><em>07</em>Твердотельный накопитель<i data-icon="arrow"></i></a><a href="#hdd"><em>08</em>Жёсткий диск<i data-icon="arrow"></i></a><a href="#trust"><em>09</em>Перед покупкой<i data-icon="arrow"></i></a></div><h3>Справочник</h3><button data-sheet="formula">Как считаются вычеты<i data-icon="plus"></i></button><button data-sheet="score">Полнота данных<i data-icon="plus"></i></button><button data-sheet="safety">Температурные пороги<i data-icon="plus"></i></button><button data-sheet="sources">Методика и источники<i data-icon="plus"></i></button></div>
+</div>
+<div class="sheet" id="formula">
+  <div class="sheet-top"><h2>Расчёт оценки · BB-1</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><div class="callout"><b>Пример расчёта для RTX 4070</b><p>Пик GPU составил 67 °C при пороге остановки 80 °C. Запас в 13 °C даёт вычет 6 баллов. Скорость снизилась на 0,85 %, ошибок нет, буфер занял 2 из 12 ГиБ. Итог составляет 94/100, класс A и пять звёзд. Это учебные данные.</p></div>
+<h3>Как считаются вычеты</h3>
+<p>Начинаем со 100 баллов за полный профиль без ошибок. Вычитаем баллы по правилам категории. Затем применяем самый низкий из действующих верхних пределов. Например, если осталось 84 балла при ограничении до 79, итог составит 79.</p>
+<p>Здесь описан тестер 0.8.0. В версии 0.7.0 для VRAM требовалось по восемь проходов до и после прогрева, для ОЗУ — восемь проходов. Профиль этой версии не включал кадры DirectX и отдельное целочисленное умножение на CPU. Нажмите на модель, чтобы узнать версию.</p>
+<ul>
+<li><b>Запас температуры</b> равен разнице между порогом остановки тестера и пиком датчика. Округляем до сотых градуса. При запасе от 15 °C вычета нет, от 10 до 15 снимаем 6 баллов, от 5 до 10 снимаем 16, ниже 5 снимаем 30. Нижняя граница входит в интервал.</li>
+<li><b>Скорость GPU и CPU.</b> Сравниваем медианы скорости за первую и последнюю минуты вычислительной нагрузки. Рост или снижение до 5 % включительно не уменьшают балл. За снижение свыше 5 % до 10 % снимаем 8, свыше 10 % до 20 % снимаем 20, свыше 20 % снимаем 35. Без сравнения итог ограничен 89 баллами.</li>
+<li><b>Буфер GPU и ОЗУ.</b> Если буфер меньше 5 % общего объёма или объём неизвестен, максимум составляет 79. При доле от 5 % до 10 % максимум составляет 89. При 10 % и выше ограничение снимается. Повторные проходы проверяют тот же буфер.</li>
+<li><b>Активная нагрузка GPU, CPU и ОЗУ.</b> Если вычисления и сверки заняли меньше четверти времени цикла, максимум составляет 79 баллов.</li>
+</ul><p><b>Без оценки</b> остаются неполные, прерванные, противоречивые и устаревшие отчёты, ошибки сверки и категории без профиля. Остановка из-за отсутствия датчика сама по себе ничего не говорит об исправности детали.</p><p><b>Ограничения BB-1.</b> Пороги баллов и звёзд выбраны ByteBridge для пилотной версии. Их ещё предстоит проверить на физических устройствах и истории продаж. На результат влияют охлаждение, питание, фоновые программы и доступная память. Сравнивайте отчёты одной категории в похожих условиях. Оценка не показывает вероятность поломки, процент износа всей детали или подлинность отчёта.</p>
+<p>Для компьютера без серверного подключения расчёт выполняет браузер. В новой серверной сборке результат и версия правил входят в подписанную сводку. Для ранее выданных совместимых паспортов сайт вычисляет оценку по сохранённым данным.</p></div>
+</div>
+<div class="sheet" id="gpu-rules">
+  <div class="sheet-top"><h2>Видеокарта</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Откройте «Стресс-тест» в паспорте. Там видны замеры на каждом этапе. Время в расписании ориентировочное, в него входят опросы датчиков и паузы для охлаждения.</p>
+<h3>Пять этапов за 15 минут</h3>
+<div class="g-row"><b>00:00 – 03:00</b><span>Пробная сверка OpenCL и первая проверка видеопамяти. Нужно пройти минимум 12 шаблонов. Среди них нули, единицы, чередование битов и байтов, адреса и их инверсии. Процессор дополнительно сверяет выборку из каждого сегмента буфера.</span></div>
+<div class="g-row"><b>03:00 – 07:30</b><span>Видеокарта выполняет расчёты FP32 и целочисленные операции. Их результаты сверяем с эталонами CPU. Одновременно следим за частотами, скоростью и нагревом.</span></div>
+<div class="g-row"><b>07:30 – 11:15</b><span>На той же карте Direct3D 11 рисует объёмное кольцо с меняющимся ракурсом и освещением. Каждую сцену рендерим дважды и сравниваем все пиксели. Для зачёта нужны минимум 60 пар кадров 640 × 360 без ошибок.</span></div>
+<div class="g-row"><b>11:15 – 12:45</b><span>После прогрева заново записываем и читаем минимум 12 шаблонов по всему буферу. Отдельно показываем число полных проходов обеих серий.</span></div>
+<div class="g-row"><b>12:45 – 15:00</b><span>Измеряем скорость проверенных операций OpenCL в GFLOP/s. Это результат профиля ByteBridge. Для баллов Time Spy нужен отдельный запуск 3DMark.</span></div>
+<h3>Что означают результаты</h3>
+<p><b>Кадры DirectX 11.</b> Помимо сравнения двух копий, процессор проверяет код координат и номера кадра, фон и отдельные области силуэта. Одинаковая ошибка цвета материала в обеих копиях может остаться незамеченной. Тест идёт без вывода на экран. Он не проверяет монитор, кабель, все игры и другие графические API.</p>
+<p><b>Скорость 3D.</b> Пары в секунду учитывают обе отрисовки, чтение изображения и сверку. Игровой FPS по этому числу предсказать нельзя. Для теста нужны аппаратная поддержка Direct3D 11 уровня 11.0 или выше, OpenCL и доступный датчик температуры этой карты.</p>
+<p><b>Охват памяти.</b> Буфер 2 ГиБ при 12 ГиБ VRAM составляет 16,67 %. Выбор буфера зависит от свободной памяти. В этом профиле используются сегменты по 16 МиБ при общем объёме от 32 МиБ до 8 ГиБ. Драйвер распределяет страницы. Повторные проходы не гарантируют проверку каждой микросхемы.</p>
+<p><b>Нагрев.</b> Столбец графика показывает максимум за минуту. Прочерк означает отсутствие измерений. Для оценки берём наименьший запас среди основной температуры, Hotspot и видеопамяти, когда их датчики доступны. Верхние пороги составляют 80, 92 и 88 °C соответственно.</p>
+<p><b>Динамика.</b> Сравниваем медианы скорости и частоты в первую и последнюю минуты вычислительной нагрузки. Для каждого расчёта нужны минимум 20 замеров в обоих интервалах. Результат зависит от охлаждения, питания и фоновых задач. Снижение частоты само по себе не доказывает троттлинг. Откройте строку температуры, чтобы проверить доступность прямых сигналов ограничения.</p>
+<p>Для настольной RTX 4070 NVIDIA указывает 12 ГБ GDDR6 или GDDR6X. Если драйвер не сообщает точный тип, в паспорте видны оба варианта. Предельная температура этой модели в справочнике составляет 90 °C. В тестере действует более низкий порог.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="cpu-rules">
+  <div class="sheet-top"><h2>Процессор</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>На балл влияют температурный запас CPU и изменение скорости при нагрузке. Число ядер и абсолютная производительность сами по себе баллов не добавляют.</p>
+<h3>Этапы проверки</h3>
+<div class="g-row"><b>00:00 – 00:30</b><span>Плавно наращиваем нагрузку. Число потоков теста зависит от доступных логических процессоров.</span></div>
+<div class="g-row"><b>00:30 – 12:00</b><span>Сверяем хеши SHA-256, вычисления FP32 и целые числа. Для проверки 64-битного умножения независимо собираем результат из 32-битных частичных произведений.</span></div>
+<div class="g-row"><b>12:00 – 15:00</b><span>Продолжаем сверки и измеряем скорость обработки блоков SHA-256 в МиБ/с.</span></div>
+<p>Нажмите на «Пик температуры», чтобы увидеть доступные датчики, запас до TjMax и сигналы ограничений. На скорость влияют и другие задачи Windows. Один профиль охватывает лишь часть инструкций и режимов питания процессора.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="ram-rules">
+  <div class="sheet-top"><h2>Оперативная память</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Нужны минимум 12 полных проходов без ошибок. Учитываем размер буфера и запас до 65 °C по датчику модуля DIMM. При отсутствии этого датчика максимум составляет 89. Температура CPU служит для защиты системы.</p>
+<h3>Запись и сверка</h3>
+<p>В течение 15 минут тестер поочерёдно записывает и сверяет 12 шаблонов. Проверяем, в частности, адреса, инверсии, одиночные биты и чередование байтов. В паспорте отдельно видны длительность записи и сверки, размер буфера и число полных проходов.</p>
+<p>Например, 12 проходов по 256 МиБ дают 3 ГиБ суммарной сверки одного буфера. Данные не позволяют отнести ошибку к конкретной планке или проверить занятую Windows память. Для более широкого охвата нужен загрузочный тест. Без датчика CPU доступна только малая выборка без допуска к публикации.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="mb-rules">
+  <div class="sheet-top"><h2>Материнская плата</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Нужны BIOS и опрос устройств PnP без ошибок. Максимум за опрос Windows составляет 85. Если нет численности хотя бы одной из пяти групп или не обнаружены устройства PCI/PCIe либо USB, максимум составляет 75. Сокет, питание, контакты и каждый порт требуют отдельной проверки.</p><h3>Что измеряет тестер</h3><p>Windows сообщает модель, BIOS, ревизию, установленный CPU, слоты памяти и состояние групп контроллеров. Проверьте разъёмы, сокет, питание и каждый нужный порт вручную. Инвентаризация Windows не проверяет работоспособность каждого порта.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="ssd-rules">
+  <div class="sheet-top"><h2>Твердотельный накопитель</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Нужны SMART в норме и чтение 128 МиБ либо сверка файла 64 МиБ. Для одного файла максимум составляет 79. На балл влияет нагрев. За каждый процент использованного ресурса снимаем 0,6 балла и округляем суммарный вычет до целого. При отсутствии данных о расходе ресурса или ошибках носителя максимум составляет 89.</p>
+<h3>Что измеряет тестер</h3>
+<p>У NVMe проверяем предупреждения, резерв блоков и его порог, ошибки носителя и расход ресурса. Показатель расхода оценивает контроллер. Он может превышать 100 %. Если SMART выдаёт предупреждение, ресурс исчерпан или обязательные показатели NVMe недоступны, тестер останавливает проверку.</p>
+<p>В коротком профиле тестер читает участки диска по 1 МиБ. Запись и сверка нового временного файла выполняются только с согласия владельца. Если Windows запрещает прямое чтение, доступен только результат файла, на него может влиять кэш Windows.</p>
+<p>В строке чтения видны доля прочитанных данных, наибольшая задержка и число операций от 250 мс. Задержка может быть вызвана и другими программами.</p>
+<p>Отдельно в клиенте можно запустить последовательное чтение без записи длительностью до часа. Большой накопитель за это время может быть прочитан лишь частично. Сверяйте фактический охват. В паспорт объявления входит короткий профиль.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="hdd-rules">
+  <div class="sheet-top"><h2>Жёсткий диск</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Для оценки нужны SMART в норме, 256 МиБ выборочного чтения, ноль переназначенных и ожидающих секторов. Учитываем нагрев. Счётчик неисправимых секторов должен быть нулевым. Если он недоступен, максимум составляет 89. Наработка и сырые значения ошибок чтения разных производителей в балл не входят.</p>
+<h3>Что измеряет тестер</h3>
+<p>Читаем 256 участков по 1 МиБ без записи. В строке чтения видны фактический охват, наибольшая задержка и число чтений от 250 мс. Другие программы могут увеличить задержку. Дефект между участками может остаться незамеченным.</p>
+<p>В клиенте доступен отдельный режим последовательного чтения без записи. За час он может не успеть прочитать весь диск. Проверьте долю прочитанных данных. В паспорт объявления входит короткий профиль.</p><button data-sheet="formula">Все вычеты и ограничения <i data-icon="arrow"></i></button></div>
+</div>
+<div class="sheet" id="score">
+  <div class="sheet-top"><h2>Полнота данных</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>В паспорте откройте «Этапы и показатели», затем «Как рассчитана полнота». Это отдельная оценка наполнения паспорта. Каждый доступный пункт даёт одну отметку. Делим число отметок на число пунктов и умножаем на 100 с округлением до целого. Нулевое число ошибок считается измерением. Отсутствие датчика остаётся пропуском.</p>
+<div class="callout"><b>Пример расчёта</b><p>Если получены 17 из 18 показателей, полнота составит 94/100. Даже 100/100 означает лишь наличие всех данных списка. Размер буфера, интенсивность нагрузки, результат и способ подтверждения отчёта нужно оценивать отдельно.</p>
+<b>При остановке, ошибках сверки или отсутствии обязательного этапа балл не присваивается.</b></div>
+<p>У производителя можно узнать допустимую температуру чипа. По стандарту можно определить смысл поля SMART. Ни одно из этих значений по отдельности не даёт вероятность безотказной работы подержанного экземпляра.</p>
+<p>Для будущей оценки надёжности нужен указанный срок, например 90 дней, единое определение отказа и история повторных проверок по моделям. Нужно отслеживать и исправные экземпляры, учитывать потерянную связь с покупателем, проверять прогноз на новых продажах и показывать размер выборки и интервал неопределённости. ByteBridge пока не публикует такой прогноз.</p></div>
+</div>
+<div class="sheet" id="safety">
+  <div class="sheet-top"><h2>Когда тест останавливается</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>15 минут для GPU, CPU и ОЗУ — длительность профиля ByteBridge. В это время входят разные этапы и паузы. Условие успеха включает выполненные сверки, телеметрию и отсутствие ошибок. Одного истечения времени недостаточно.</p>
+<ul><li>Верхние пороги клиента составляют 80 °C для GPU, 92 °C для Hotspot и 88 °C для видеопамяти. При доступном пределе драйвера или справочника для GPU берём меньшую из 80 °C и этого предела за вычетом 7 °C.</li>
+<li>Для CPU действует предел до 82 °C и остановка при запасе до TjMax в 7 °C или меньше при доступном датчике. Для ряда процессоров без такого датчика предел снижен до 60 °C. При проверке ОЗУ контролируем CPU до 70 °C и датчик DIMM до 65 °C, если доступен.</li>
+<li>Пределы SSD и HDD составляют до 60 и 48 °C соответственно. Предупреждения SMART и ошибки чтения прерывают проверку.</li>
+<li>При наличии прямых флагов тестер различает перегрев, аппаратное замедление и ограничение мощности. Числа рядом с флагами показывают количество опросов с активным сигналом. Лимит мощности может действовать при нормальной температуре.</li>
+<li>Потеря питания от сети, пропадание основного датчика во время нагрузки и ошибки сверки останавливают цикл. Обнаруженные расхождения могут быть связаны с драйвером, программой или оборудованием.</li></ul>
+<p>В разделе «Этапы и показатели» есть сводка системного журнала Windows, если он доступен. Тестер отмечает предупреждения и ошибки WHEA, при проверке видеокарты также сбросы видеодрайвера, а для накопителя — ошибки и повторы операций диска. Такие события в пределах проверки исключают оценку. Они относятся ко всей системе, поэтому причину сбоя нужно выяснить отдельно.</p>
+<p>Это правила тестера. У конкретной платы, кристалла или ноутбука может быть более низкий предел. Проверьте рекомендации производителя. Сохраните работу, сделайте резервную копию, исключите разгон, проверьте охлаждение и оставайтесь у ПК. При появлении артефактов или признаков перегрева нажмите Esc. Нагрузочный тест неисправного устройства сопряжён с риском зависания и потери данных.</p></div>
+</div>
+<div class="sheet" id="sources">
+  <div class="sheet-top"><h2>Методика и источники</h2><button aria-label="Закрыть" data-close><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p>Другие категории, включая блоки питания и охлаждение, пока не имеют профиля в клиенте. Для части из них нужен измерительный стенд.</p><p>Спецификации определяют параметры и источники измерений. Порядок этапов, интервалы, критерии допуска, шкала BB-1 и формула полноты разработаны для ByteBridge.</p>
+<ul>
+<li><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/">NVIDIA · RTX 4070</a> и <a href="https://docs.nvidia.com/deploy/nvidia-smi/index.html">показатели драйвера NVIDIA</a></li>
+<li>Microsoft · <a href="https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro">уровни функций Direct3D</a> и <a href="https://learn.microsoft.com/en-us/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-map">доступ CPU к ресурсам Direct3D 11</a></li>
+<li><a href="https://benchmarks.ul.com/3dmark">UL Solutions · 3DMark и Time Spy</a></li>
+<li><a href="https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html">Intel · пределы температуры процессоров</a> и <a href="https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html">AMD · пример Tjmax для Ryzen 9 7950X</a></li>
+<li><a href="https://www.dmtf.org/standards/smbios">DMTF · SMBIOS</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-physicalmemory">Microsoft · модули памяти</a> и <a href="https://memtest.org/readme">Memtest86+ · алгоритмы и ограничения</a></li>
+<li><a href="https://nvmexpress.org/specifications/">NVM Express · спецификации</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/api/nvme/ns-nvme-nvme_health_info_log">Microsoft · NVMe Health Information Log</a> и <a href="https://manpages.debian.org/bookworm/smartmontools/smartctl.8.en.html">smartmontools · SMART и самотесты дисков</a></li>
+<li>Microsoft · <a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-baseboard">плата</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-processor">процессор</a> и <a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-pnpentity">коды устройств PnP</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm">NIST · оценка надёжности при ограниченном времени наблюдения</a></li></ul></div>
+</div>
+</div>
+<dialog id="drawer" aria-label="Подробности проверки"></dialog>
+<!--APP-->
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ByteBridge · Готовность MVP · 0.8.0</title>
+<style>
+@font-face{font-family:Manrope;src:url('public/manrope.ttf');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--text:#f2f6fa;--muted:#becbd5;--a:#73f4d8;--line:#263742;--card:#111e28}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 87% 2%,#10322f,transparent 35rem),#091117;font:540 17px/1.68 Manrope,Arial,sans-serif}
+main,header,footer{max-width:980px;margin:auto;padding:0 6vw}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding-block:26px;gap:14px;flex-wrap:wrap;font-size:15px}
+header b{font-size:23px;font-weight:800;letter-spacing:-.7px}b,strong{color:var(--text);font-weight:790}a{color:var(--a);text-underline-offset:.2em}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.16;text-wrap:balance}h1{font-size:clamp(39px,6.2vw,70px);margin:.26em 0}h2{font-size:clamp(27px,4vw,39px);margin:.55em 0}h3{font-size:22px;margin:1.4em 0 .45em}
+section{padding:42px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+p,li{color:var(--muted);margin:0 0 .91em}ol,ul{padding-left:1.32em}li{padding-left:.24em}li::marker,em{color:var(--a);font-style:normal;font-weight:790}
+.lead{font-size:20px;max-width:680px}small{color:var(--a);letter-spacing:.11em;font:600 13px/1.5 monospace;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:15px;margin-top:24px}
+aside,details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:19px 23px;margin:17px 0}aside{border-left:3px solid var(--a)}aside p:last-child,details p:last-child{margin:0}summary{cursor:pointer;font-weight:780}details[open] summary{margin-bottom:13px}
+.flow{display:flex;align-items:center;text-align:center;gap:14px;margin:28px 0;font-weight:730}.flow span{border-radius:17px;flex:1;background:var(--card);padding:20px 10px;border:1px solid var(--line)}.flow i{color:var(--a);font-size:24px;font-style:normal}.flow small{display:block;font-size:11px;letter-spacing:.02em}
+code{font:500 .9em monospace;color:#93e5ff;overflow-wrap:anywhere}pre{padding:16px 21px;background:var(--card);border-radius:13px;overflow:auto;line-height:1.4}
+label{display:flex;gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}input{width:20px;height:20px;flex-shrink:0;accent-color:var(--a)}label:has(:checked){color:var(--a)}progress{width:100%;height:10px;accent-color:var(--a)}output{color:var(--a)}
+@media(max-width:620px){body{font-size:16px}.flow{flex-direction:column;gap:2px}.flow span{width:100%}.flow i{transform:rotate(90deg)}section{padding:29px 0}aside,details{padding:16px}}
+@media print{body{background:white;--text:black;--muted:#25323d;--a:#046156;--card:#fff;--line:#ccc;font-size:11pt}nav,progress,footer{display:none}section{padding:10px 0}h2,h3{break-after:avoid}aside,label{break-inside:avoid}code{color:#174060}}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2em 0}.summary a{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;gap:12px;text-decoration:none}.summary a:hover,.summary a:focus-visible{border-color:var(--a)}.summary span{font-size:14px;color:var(--muted)}
+.status{display:grid;grid-template-columns:1fr 2.4fr;gap:1em;padding:1.05em 0;border-bottom:1px solid var(--line)}.status p{margin:0}.status b{display:block}.tag{color:var(--a);font-weight:770;font-size:.81em}.open{color:#ffca88}.number{font:650 13px monospace;color:var(--a);padding-right:10px}.order{display:grid;grid-template-columns:1fr 1fr;gap:12px}.order aside{margin:0}.order p{font-size:16px;margin-top:.5em}h1{max-width:750px}main{overflow-wrap:anywhere}
+@media(max-width:670px){.summary,.order,.status{grid-template-columns:1fr}.status{gap:.4em}.summary a{padding:13px 15px;gap:3px}.status b{display:inline;margin-right:10px}.lead{font-size:18px}}
+</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIgMTEyIj48cmVjdCB3aWR0aD0iMTEyIiBoZWlnaHQ9IjExMiIgcng9IjE4IiBmaWxsPSIjZmZmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNiAxOSkiIGZpbGw9IiMxZjczYzIiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01MSAwKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTIgMUg3N0EyMCAyMCAwIDAgMSA5MCAzNkEyMSAyMSAwIDAgMSA3NyA3M0g1MlpNNjIgMTFWMzFINzdBMTAgMTAgMCAwIDAgNzcgMTFaTTYyIDQyVjYzSDc3QTEwLjUgMTAuNSAwIDAgMCA3NyA0MloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01MiAxSDc3QTIwIDIwIDAgMCAxIDkwIDM2QTIxIDIxIDAgMCAxIDc3IDczSDUyWk02MiAxMVYzMUg3N0ExMCAxMCAwIDAgMCA3NyAxMVpNNjIgNDJWNjNINzdBMTAuNSAxMC41IDAgMCAwIDc3IDQyWiIvPjwvZz48L3N2Zz4="></head>
+<body><header><b><em>///</em> ByteBridge</b><a href="./?v=bb085#home">Открыть демоверсию</a></header><main>
+<section>
+<small>Проверка MVP &nbsp; / &nbsp; 0.8.0 &nbsp; / &nbsp; 14.12.2026</small>
+<h1>Что готово к <em>первым испытаниям</em></h1>
+<p class="lead">Можно проверить сделку на стенде с двумя аккаунтами. Для открытого запуска ещё нужны испытания видеокарт на Windows, калибровка оценки состояния и работающий публичный сервер.</p>
+<div class="summary">
+<a href="./?v=bb085#sell"><b>Проверить сценарий</b><span>На ПК · один профиль</span></a>
+<a href="./ByteBridge-Setup.exe?v=0.8.5"><b>Скачать тестер ↓</b><span>Windows 10/11 x64</span></a>
+<a href="./launch.html"><b>Как устроен сервис</b><span>Сайт и сервер</span></a>
+</div>
+<aside><b>Где хранятся данные</b><p>На GitHub Pages объявления остаются в этом браузере. В отдельной серверной сборке есть общая база и подписанные паспорта. Установщик на этом сайте поддерживает демоверсию и сервер на том же ПК. Для собственного домена соберите клиент с его адресом.</p></aside>
+<nav><a href="#order">Покупатель</a><a href="#trust">Защита</a><a href="#audit">Приёмка</a><a href="#infra">Инфраструктура</a><a href="#next">Порядок запуска</a></nav>
+</section>
+<section id="order"><small>01 / Повторная проверка</small>
+<h2>Две RTX 2060 одной модели</h2>
+<p>Продавец протестировал одну карту. Покупатель получил другую с таким же объёмом видеопамяти. Если доступны разные идентификаторы экземпляров, ByteBridge автоматически откроет спор. Если уникальный номер прочитать нельзя, совпадение названия и ёмкости не позволит закрыть заказ.</p>
+<ol><li>Для проверки в демоверсии используйте новое объявление. Завершите проверку на 0.8.0, опубликуйте его и нажмите «Создать демозаказ для сверки». Объявление резервируется в этом браузере.</li>
+<li>В <a href="./?v=bb085#orders">«Заказах»</a> нажмите «Подтвердить получение», затем «Проверить полученный товар». При установленном клиенте той же версии можно открыть его без новой загрузки.</li>
+<li>Выберите полученную карту. Если есть признаки неисправности, прекратите проверку и обратитесь к модератору. При безопасном завершении сравните показатели в двух колонках.</li></ol>
+<div class="order">
+<aside><small>MATCH</small><p>Идентификатор и устойчивые признаки совпали, обе проверки полные. Покупатель сам подтверждает соответствие.</p></aside>
+<aside><small>PARTIAL MATCH</small><p>Идентификатор совпал, часть проверок не пройдена или изменились параметры, например VBIOS. Требуется разбор.</p></aside>
+<aside><small class="open">MISMATCH</small><p>Есть существенное расхождение. Система открывает спор и сохраняет оба результата. Возврат денег автоматически не происходит.</p></aside>
+<aside><small class="open">UNVERIFIABLE</small><p>Не хватает данных для различения экземпляров. Нужна ручная сверка. Подтверждение совпадения заблокировано.</p></aside>
+</div></section>
+<section id="trust"><small>02 / Доверие к отчёту</small><h2>Что доказывает подпись</h2>
+<p>Паспорт фиксирует данные, принятые сервером. Если после выдачи изменить хотя бы одну цифру в подписанном документе, проверка подписи завершится ошибкой. Валидная подпись сама по себе не доказывает правдивость показаний драйвера.</p>
+<ul><li><b>До нагрузки.</b> Сервер проверяет профиль пользователя, товар, назначение и категорию. Билет можно активировать один раз в течение 15 минут. У покупателя отдельное задание, связанное с исходным паспортом.</li>
+<li><b>Во время теста.</b> Клиент подписывает промежуточные измерения. Примерно раз в 15 секунд сервер отправляет новое случайное значение и сверяет время. Замеры не должны расходиться с финальным рядом. При потере связи полный статус может стать недоступен.</li>
+<li><b>После теста.</b> Сервер проверяет длительность, фазы, ошибки, температурные пороги и повтор полного ряда из восьми и более измерений. Фиксирует отпечатки устройства и конфигурации, состояние и хеш доказательств. Подписывает документ и сохраняет журнал. QR открывает паспорт. Отдельная утилита проверяет документ по заранее сохранённому отпечатку ключа.</li>
+<li><b>После покупки.</b> Сервер сверяет подписанные записи с номером заказа и аккаунтами. Для видеокарты сравниваются доступные UUID, PCI Vendor/Device, Subsystem, модель, VRAM, VBIOS и тип памяти. Реальные замеры частот и температуры показаны отдельно. Они зависят от компьютера, охлаждения и режима работы.</li></ul>
+<aside><b>Остаточный риск</b><p>Человек может измерить исправную карту и отправить другую, выбрать другой адаптер при проверке или контролировать источник показаний. Для дорогих сделок полезны независимый проверочный пункт, фиксация номера, фото, номерная пломба и контроль передачи. Спор рассматривает человек. Стресс-тест фиксирует состояние во время проверки и не гарантирует остаточный ресурс.</p></aside>
+</section>
+<section id="audit"><small>03 / Разделы 19 и 22 ТЗ</small><h2>Приёмка по функциям</h2>
+<p>Проверены программные сценарии. Данные в тестах синтетические. На физической RTX 2060, GT 720M и других моделях эти результаты не получены.</p>
+<div class="status"><div><b>01–06 · Маркетплейс</b><span class="tag">На стенде</span></div><p>Регистрация по приглашениям и повторный вход, профили продавца и покупателя, каталог, объявления и карточки. Проверены сохранение черновика и попытка изменить измерения через редактирование.</p></div>
+<div class="status"><div><b>07–09 · Тестер и GPU</b><span class="tag open">Частично</span></div><p>Клиент Windows x64 проверяет VRAM до и после прогрева, вычисления OpenCL и кадры Direct3D 11. В паспорте видны отдельные этапы, датчики, ограничения и ошибки. В журнале сохраняются причины остановки. Программные тесты и OpenCL на CPU не позволяют заявить поддержку всего диапазона GTX 700 — RTX 5090. Нужен перечень испытанных карт, версий Windows и драйверов.</p></div>
+<div class="status"><div><b>10 · Отпечаток</b><span class="tag open">Зависит от устройства</span></div><p>Для NVIDIA используется хеш UUID при доступной NVML. У старых карт, части других GPU и процессоров уникальный идентификатор может отсутствовать. По одной модели идентичность подтвердить нельзя.</p></div>
+<div class="status"><div><b>11 и 13 · Паспорт и QR</b><span class="tag">На стенде</span></div><p>Сервер выпускает уникальный подписанный документ. Проверена публичная страница в браузере без входа. Для сканирования с телефона нужен доступный по сети HTTPS-адрес.</p></div>
+<div class="status"><div><b>12 · Класс и звёзды</b><span class="tag">Пилот BB-1</span></div><p>Для шести профилей рассчитываются класс A, B, C, D или F, балл и звёзды. Шкала описывает отдельный тест и требует проверки на физических устройствах. <a href="./method.html?v=0.8.5#condition">Правила оценки</a></p></div>
+<div class="status"><div><b>14–15 · Проверка и спор</b><span class="tag">На стенде</span></div><p>Для одинаковой модели и разных отпечатков открылся спор. При недостатке данных закрытие заблокировано. Подтверждение доступно после последнего полного совпадения. Модератору нужны правила работы с ошибочно выбранным устройством.</p></div>
+<div class="status"><div><b>16 · Администрирование</b><span class="tag open">Частично</span></div><p>Есть роль администратора, журнал, управление профилями и спорами. Нужны эксплуатационные проверки, усиленная защита входа и регламент апелляций.</p></div>
+<h3>Как проверяли</h3>
+<ul><li>Проверены вычисления OpenCL на CPU через PoCL, обнаружение внесённых ошибок, защитные остановки и логика чтения диска. В Wine с программным рендерером Mesa выполнено восемь пар кадров Direct3D 11. Сверено 1 843 200 позиций без расхождений. При распаковке установщика проверены все 308 файлов приложения. Нужны испытания на реальных устройствах с Windows.</li>
+<li>В версии 0.6.2 проверены шесть интерактивных сцен, пропуск, повторный вход и возврат к заданной категории. На мобильных размерах проверены каталог, кабинет, заказы и ограничения публикации. Использовалась эмуляция в Chromium.</li>
+<li>В предыдущих сборках в браузере проверены регистрация, повторный вход, скачивание, прикрепление результата и оба варианта завершения демозаказа. Обмен .NET с Node.js проверен на искусственном отчёте SSD.</li>
+<li>В серверном тесте имитированы 900 секунд GPU и 61 пакет. Проверены запреты на чужое задание, повтор билета, подмену категории, правку замеров и подписи. Проверено восстановление подписанного паспорта из копии. Изменённая сводка заказа скрыта.</li></ul>
+<aside><b>Проверка каталога со 100 товарами</b><p>На стенде у 100 тестовых продавцов было по одной карточке с подписанной инвентаризацией платы. Для каждой фотографии смоделирован объём 100 КиБ. При передаче всех изображений внутри ответа API он занимал 13 725 112 байт. После перехода на отдельную загрузку фотографий ответ занял 75 912 байт. Сами снимки передаются дополнительно по мере просмотра. Это измерение размера выдачи, скорость при 100 одновременных посетителях ещё не проверена.</p></aside>
+<p><a href="./tester-sha256.txt">Контрольные суммы</a></p>
+</section>
+<section id="infra"><small>04 / Девять задач запуска</small><h2>Что понадобится для выхода в интернет</h2>
+<div class="status"><div><b>Домен</b><span class="tag open">Выбрать и оплатить</span></div><p>При аудитории в России можно оформить свободное имя в зоне .ru и VPS в одном аккаунте <a href="https://timeweb.cloud/docs/domains">Timeweb Cloud</a>. Проверьте стоимость продления. Существующий адрес GitHub Pages можно сохранить для демо.</p></div>
+<div class="status"><div><b>Сервер</b><span class="tag">Пакет готов</span></div><p>Для начального пилота ориентиром служит <a href="https://timeweb.cloud/services/vds-vps">VPS</a> с Ubuntu 24.04, 2 vCPU, 4 ГБ ОЗУ, диском 40–50 ГБ и публичным IPv4. Это стартовая оценка. Под нагрузкой конфигурацию нужно проверить.</p></div>
+<div class="status"><div><b>База данных</b><span class="tag">В пакете</span></div><p>SQLite хранит аккаунты, тестовые заказы, фотографии, задания, подписанные результаты и действия. Один серверный процесс. При росте нагрузки понадобятся постраничная выдача и оценка перехода на PostgreSQL.</p></div>
+<div class="status"><div><b>Хранилище</b><span class="tag open">Отдельно не подключено</span></div><p>Доступны небольшие JPEG и готовый ролик. Для множества фотографий и загрузки пользовательских видео понадобится закрытое <a href="https://timeweb.cloud/services/s3-storage">объектное хранилище</a>, квоты и проверка файлов.</p></div>
+<div class="status"><div><b>Авторизация</b><span class="tag">В пакете</span></div><p>Приглашения, пароли с хешированием scrypt, ограничение частоты запросов, раздельные роли и сессии. Потребуются восстановление доступа и второй фактор для администрации.</p></div>
+<div class="status"><div><b>HTTPS</b><span class="tag open">На своём домене после настройки</span></div><p>На GitHub Pages уже есть HTTPS. Для нового адреса приложен пример конфигурации <a href="https://caddyserver.com/docs/automatic-https">Caddy</a>. Домен должен указывать на сервер, входящие TCP 80 и 443 должны быть доступны.</p></div>
+<div class="status"><div><b>Цифровая подпись</b><span class="tag open">Две отдельные задачи</span></div><p>Сервер подписывает паспорта. Подпись издателя программы Windows потребует отдельного сертификата Authenticode. Тестовый EXE пока без неё. Не отключайте защиту Windows.</p></div>
+<div class="status"><div><b>Платежи</b><span class="tag open">Следующий этап по ТЗ</span></div><p>Заказы тестовые. Для денежных сделок нужен партнёр с поддержкой маркетплейсов, идентификацией продавцов, задержкой выплат, возвратами и обработкой споров.</p></div>
+<div class="status"><div><b>Резервные копии</b><span class="tag">Локально проверено</span></div><p>В пакет включены команда копирования, проверка подписей и ежедневный таймер. Для восстановления после потери VPS нужны шифрование, копия вне него, оповещения о сбоях и регулярные учебные восстановления.</p></div>
+</section>
+<section id="next"><small>05 / Порядок запуска</small><h2>От стенда к первым пользователям</h2>
+<ol><li><b>Сначала бесплатно.</b> Для закрытого пилота администратор запускает сервер на одном ПК. Зарегистрируйте два профиля в разных браузерах. До испытаний на реальных устройствах используйте тестовые данные.</li>
+<li><b>После выбора адреса.</b> <a href="https://timeweb.cloud/docs/cloud-servers/manage-servers/create-server">Создайте VPS</a>. В <a href="https://timeweb.cloud/docs/domains/dns-records-management">DNS</a> добавьте запись типа A с именем beta и IPv4 сервера. Для нового адреса соберите тестер и включите сервисы по инструкции. Доступ извне к порту 39141 не требуется.</li>
+<li><b>Перед приглашениями.</b> Проверьте выдачу паспорта и сверку на двух физических ПК с одной и с разными картами, остановку при пропаже датчика и сети. Соберите эталоны по моделям, оформите обработку данных, настройте оповещения и проверьте восстановление вне VPS.</li>
+<li><b>После испытаний.</b> Начните с небольшого числа приглашений и списка проверенных моделей. Измерьте время ответа API и рост базы при одновременных тестах. После этого расширяйте пилот до 100 участников.</li></ol>
+<aside><b>Что будет стоить денег</b><p>100 скачиваний установщика по 52 МБ дают около 5,2 ГБ исходящего трафика. Если покупатели скачают его ещё 100 раз, получится около 10,4 ГБ. К этому прибавятся видео, фото, хранение отчётов и копий, домен, VPS, адрес, сертификат издателя и поддержка. Тарифы и включённый трафик проверьте в корзине провайдера.</p></aside>
+<p>Рекламные места, продвижение объявлений и подписки для магазинов можно добавить позднее. Оплаченные позиции стоит отмечать явно. Платный тариф не должен менять результат проверки или класс состояния.</p>
+</section></main>
+<footer><b>ByteBridge</b><a href="./launch.html?v=0.8.5">Что такое сервер и как с ним работать</a></footer>
+</body></html>
