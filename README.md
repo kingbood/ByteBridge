@@ -6,9 +6,9 @@
 
 Кнопка проверки открывает ByteBridge через зарегистрированный протокол Windows. Если окно не открылось, проверьте загрузки или нажмите «Скачать установщик». При запуске тестер проверяет подписанные обновления GitHub. Автоматическую установку можно отключить в настройках обновлений.
 
-[Сайт](https://kingbood.github.io/ByteBridge/) · [Тестер для Windows 10/11 x64](https://kingbood.github.io/ByteBridge/ByteBridge-Setup.exe?v=0.11.11) · [Как читать паспорт](https://kingbood.github.io/ByteBridge/method.html)
+[Сайт](https://kingbood.github.io/ByteBridge/) · [Тестер для Windows 10/11 x64](https://kingbood.github.io/ByteBridge/ByteBridge-Setup.exe?v=1.0.0) · [Как читать паспорт](https://kingbood.github.io/ByteBridge/method.html)
 
-Это публичная демоверсия. Данные сохраняются в браузере. Тестер версии 0.11.11 пока без цифровой подписи. [Контрольные суммы SHA-256](tester-sha256.txt).
+Это публичная демоверсия. Данные сохраняются в браузере. Тестер версии 1.0.0 пока без цифровой подписи. [Контрольные суммы SHA-256](tester-sha256.txt).
 
 [Администрирование](https://kingbood.github.io/ByteBridge/?v=092#admin) · [Инструкция для администратора](https://github.com/kingbood/ByteBridge-Server/blob/main/docs/admin.md)
 
