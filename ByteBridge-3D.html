@@ -384,8 +384,8 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 </style>
 <style>#systemInfo{border:1px solid var(--line);border-radius:11px;padding:8px 13px;font-size:13px;white-space:nowrap}
 .historyLinks{display:flex;align-items:center;gap:14px}
-#inspector{--plot:#1f73c2;width:min(1100px,96vw);height:min(740px,94vh);max-height:96vh;padding:0;overflow:hidden;border:1px solid var(--line)}
-.dark #inspector{--plot:#70b7ff}
+#inspector{--plot:#1f73c2;--orange:#b74e17;--purple:#7651ba;--green-plot:#147454;width:min(1320px,96vw);height:min(870px,94vh);max-height:96vh;padding:0;overflow:hidden;border:1px solid var(--line)}
+.dark #inspector{--plot:#70b7ff;--orange:#ffab69;--purple:#c2a3ff;--green-plot:#6bdbac}
 #inspector[open]{display:flex;flex-direction:column}
 .insp-top,.insp-bottom{display:flex;align-items:center;gap:18px;padding:15px 22px;flex-shrink:0}
 .insp-top{border-bottom:1px solid var(--line)}
@@ -394,7 +394,7 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 .insp-switch{display:flex;padding:3px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .insp-switch button{padding:7px 20px;font-size:14px}
 .insp-switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#insp-body{flex:1;display:grid;grid-template-columns:clamp(240px,30%,324px) 1fr;min-height:0}
+#insp-body{flex:1;display:grid;grid-template-columns:clamp(210px,26%,310px) minmax(0,1fr);min-height:0}
 #insp-menu,#insp-main{overflow-y:auto;min-width:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
 #insp-menu{background:var(--bg);padding:16px 12px;border-right:1px solid var(--line)}
 #insp-menu button{display:flex;width:100%;text-align:left;justify-content:flex-start;padding:12px;gap:12px;margin:2px 0}
@@ -404,7 +404,7 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 #insp-menu section+section{padding-top:10px;margin-top:8px;border-top:1px solid var(--line)}
 #insp-menu section button{font-size:13px;font-weight:600;justify-content:space-between;padding:9px 10px;overflow-wrap:anywhere}
 #insp-menu b{font-size:13px;font-weight:800;white-space:nowrap}
-#insp-main{padding:22px 26px;background:var(--paper)}
+#insp-main{padding:15px 20px;background:var(--paper);container-type:inline-size}
 #insp-status:empty{display:none}
 #insp-status{padding:12px 0 16px;color:var(--muted);font-size:15px}
 #insp-data h3{font-size:21px;letter-spacing:-.03em;margin:0 0 8px}
@@ -414,12 +414,6 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 #insp-data dt{padding-right:14px;color:var(--muted)}
 #insp-channel{font-size:21px;letter-spacing:-.025em;overflow-wrap:anywhere;line-height:1.4;margin-right:8px}
 #insp-window{width:auto;border:1px solid var(--line);padding:8px 12px;font-size:13px;background:var(--bg)}
-#insp-stats{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;margin:20px 0 12px;gap:8px;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
-#insp-stats strong{display:block;color:var(--ink);font-size:clamp(17px,2vw,24px);font-weight:800;letter-spacing:-.03em}
-#insp-stats div:first-child strong{color:var(--plot)}
-#insp-plot{display:block;width:100%;height:clamp(156px,calc(94vh - 405px),294px);cursor:crosshair}
-.insp-key{padding:0 6px 0 60px;font-size:13px;color:var(--muted)}
-#insp-point{font-weight:750;color:var(--ink)}
 #insp-note{font-size:13px;line-height:1.55;color:var(--muted);margin:18px 0 0}
 .insp-bottom{border-top:1px solid var(--line);justify-content:space-between;color:var(--muted);font-size:13px;min-height:53px;padding:10px 22px}
 .insp-bottom button{width:auto;flex-shrink:0;min-height:36px;padding:8px 16px}
@@ -432,7 +426,6 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 }
 @media(max-height:680px){
  .insp-top,.insp-bottom{padding:8px 16px}
- #insp-stats{margin:12px 0 6px;padding:10px 0}
  #insp-note{margin-top:12px}
  #insp-main{padding-block:14px}
 }
@@ -442,9 +435,60 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
  #insp-body{grid-template-columns:205px minmax(0,1fr)}
  .insp-top{gap:10px}
  .insp-switch button{padding:6px 10px}
- #insp-stats{grid-template-columns:1fr 1fr}
  #insp-menu section button{flex-wrap:wrap;gap:4px}
  #insp-trend .line{flex-wrap:wrap}
+}
+#insp-menu button[data-slot="2"],.insp-card:nth-child(2){--plot:var(--orange)}
+#insp-menu button[data-slot="3"],.insp-card:nth-child(3){--plot:var(--purple)}
+#insp-menu button[data-slot="4"],.insp-card:nth-child(4){--plot:var(--green-plot)}
+#insp-menu button[data-slot]:not([data-slot="0"]) span::before{content:"✓ ";color:var(--plot);font-weight:800}
+#insp-hint{color:var(--orange);font-size:13px;padding-top:8px}
+#insp-hint:empty{display:none}
+.insp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.insp-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+.insp-card{min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.insp-card h3{margin:0;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.insp-card h3::before{content:"";display:inline-block;width:9px;height:9px;margin:0 7px 1px 0;border-radius:50%;background:var(--plot)}
+.insp-origin{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insp-remove{color:var(--muted);font:500 21px/1 Manrope;padding:0;width:26px;height:26px;flex-shrink:0}
+.insp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:8px;margin:8px 0 5px;gap:4px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.insp-stats strong{display:block;color:var(--ink);font-size:clamp(13px,2.1cqw,20px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.insp-stats div:first-child strong{color:var(--plot)}
+.insp-graph{position:relative}
+.insp-graph canvas{display:block;width:100%;height:clamp(96px,calc(47vh - 258px),158px);cursor:crosshair}
+.insp-grid:is([data-count="1"],[data-count="2"]) canvas{height:clamp(130px,calc(94vh - 405px),340px)}
+.insp-cursor{position:absolute;top:11px;bottom:11px;width:1px;background:var(--muted);pointer-events:none}
+.insp-key{font-size:12px;color:var(--muted);gap:3px}
+.insp-key span:nth-child(2){font-weight:750;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+#insp-note{margin-top:12px}
+@container(max-width:670px){
+ .insp-card{padding:9px 10px}
+ .insp-grid{gap:8px;margin-top:8px}
+ .insp-card h3{font-size:14px}
+ .insp-stats,.insp-key{font-size:11px}
+}
+@container(max-width:510px){
+ .insp-grid{grid-template-columns:minmax(0,1fr)}
+ .insp-grid[data-count="2"] canvas{height:135px}
+}
+@media(max-width:630px){
+ #insp-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(68px,28%) minmax(0,1fr)}
+ #insp-menu{border-right:0;border-bottom:1px solid var(--line);padding:4px 8px}
+ #insp-menu button{padding:6px 8px}
+ #insp-menu section button{padding:6px 8px}
+ .insp-top,.insp-bottom{padding:8px 12px;gap:6px;font-size:12px}
+ .insp-switch button{font-size:12px;padding:5px 7px}
+ #inspectorTitle{font-size:16px}
+ #insp-main{padding:10px}
+ #insp-channel{font-size:16px}
+ #insp-window{padding:6px 8px}
+}
+@media(min-width:631px) and (max-height:785px){
+ #insp-main{padding-block:8px}
+ .insp-grid{margin-top:8px;gap:8px}
+ .insp-card{padding:6px 10px}
+ .insp-stats{margin:4px 0 2px;padding-top:4px}
+ .insp-graph canvas{height:clamp(72px,calc(47vh - 214px),136px)}
 }
 </style>
 </head>
@@ -513,11 +557,12 @@ a.recovery-link{color:#1263bb!important;text-decoration:underline;text-underline
 <div class="foot">
  <div id="safety"></div>
  <div class="utilities">
+  <button class="link" id="combinedTest" hidden>CPU + GPU · 1 мин</button>
   <button class="link" id="dxDiagnostic" hidden>Совместимость DirectX 11</button>
   <button class="link" id="memoryDiagnostic" hidden>Диагностика памяти Windows</button>
   <button class="link" id="logs" hidden>Журналы</button>
   <button class="link" id="manual" hidden>Инструкция</button>
-  <span id="buildVersion">v1.1.1</span>
+  <span id="buildVersion">v1.2.0</span>
  </div>
 </div>
 </main>
@@ -5147,14 +5192,47 @@ globalThis.BBRecovery=(()=>{
 const InspectorUI=(()=>{
  const el=id=>document.getElementById(id)
  const dlg=el('inspector'),menu=el('insp-menu'),data=el('insp-data'),trend=el('insp-trend')
- const canvas=el('insp-plot'),status=el('insp-status'),range=el('insp-window')
+ const status=el('insp-status'),range=el('insp-window')
  const capacity=3600,times=new Float64Array(capacity),channels=new Map()
  const numbers=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2})
  const format=v=>Number.isFinite(v)?numbers.format(v):'—'
  const icons={'Сводка':'file','Система':'mb','Процессор':'cpu','Видеокарты':'gpu','ОЗУ':'ram','BIOS':'shield','Плата':'mb','Накопители':'ssd'}
- let mode='',request=0,active=null,last=-1,count=0,pointer=null
+ const grid=document.createElement('div'),limit=4
+ grid.className='insp-grid'
+ const original=document.createElement('article')
+ original.className='insp-card'
+ original.innerHTML='<div class="line"><h3></h3><button type="button" class="insp-remove">×</button></div><div class="insp-origin"></div>'
+ original.append(el('insp-stats'),el('insp-plot'),el('insp-start').parentNode)
+ trend.insertBefore(grid,el('insp-note'))
+ const hint=document.createElement('p')
+ hint.id='insp-hint';hint.setAttribute('role','status')
+ trend.insertBefore(hint,grid)
+ const template=original.cloneNode(true)
+ const panels=Array.from({length:limit},(_,i)=>{
+   const card=i?template.cloneNode(true):original
+   if(i)for(const e of card.querySelectorAll('[id]'))e.removeAttribute('id')
+   const [header,origin,stats,canvas,key]=card.children
+   const [title,remove]=header.children,[start,point,end]=key.children
+   const cursor=document.createElement('div')
+   cursor.className='insp-cursor';cursor.hidden=true
+   stats.className='insp-stats'
+   stats.innerHTML=['Сейчас','Мин.','Среднее','Макс.'].map(k=>'<div>'+k+'<strong></strong></div>').join('')
+   const values=stats.querySelectorAll('strong')
+   const graph=document.createElement('div')
+   graph.className='insp-graph';graph.append(canvas,cursor);key.before(graph)
+   card.hidden=true;grid.append(card)
+   const panel={card,title,origin,remove,values,canvas,cursor,start,point,end}
+   remove.onclick=()=>toggle(selected[i])
+   canvas.onpointermove=e=>hover((e.offsetX-panel.left)/panel.width)
+   canvas.onpointerleave=()=>hover(null)
+   return panel
+ })
+ let mode='',request=0,last=-1,count=0,pointer=null,selected=[],manual=false,windowIndices=[]
+
  function clear(){
-   active=null;last=-1;count=0;pointer=null;channels.clear()
+   selected=[];manual=false;last=-1;count=0;pointer=null;channels.clear();windowIndices=[]
+   for(const p of panels){p.card.hidden=true;p.canvas.width=0;p.cursor.hidden=true}
+   menu.scrollTop=0;hint.textContent=''
    menu.replaceChildren();data.replaceChildren();trend.hidden=true;status.textContent=''
    el('insp-main').scrollTop=0
  }
@@ -5234,7 +5312,6 @@ const InspectorUI=(()=>{
        if(channels.size>=256)continue
        const c={...row,values:new Float64Array(capacity).fill(NaN),button:null}
        channels.set(c.id,c)
-       if(!active)active=c
      }
      const c=channels.get(row.id)
      if(c.unit===row.unit)c.values[last]=row.value
@@ -5253,24 +5330,53 @@ const InspectorUI=(()=>{
      if(name==='memoryC')label=kind==='ram'?'Температура ОЗУ':'Температура VRAM'
      row(name,label,unit,s[name])
    }
-   if(kind==='gpu'&&s.phase!=='render')row('opencl','Вычисления OpenCL','GFLOP/s',s.rate)
+   if(kind==='gpu'&&s.phase==='combined'){
+     row('cpuC','Температура CPU','°C',s.cpuC,'Процессор')
+     row('cpuLoad','Загрузка CPU','%',s.cpuLoad,'Процессор')
+   }
+   if(kind==='gpu'&&s.phase!=='render'&&s.phase!=='combined')row('opencl','Вычисления OpenCL','GFLOP/s',s.rate)
    if(kind==='ram'||disk())row('rate',disk()?'Чтение':'Обход буфера','МиБ/с',s.rate)
    add(s.sec,rows)
  }
  function history(samples){
    show('test')
    for(const s of samples.slice(-capacity))testSample(s)
-   active=channels.get('dxLoad')||active
    refresh()
  }
  function sample(s){
    if(mode==='test'){testSample(s);refresh()}
  }
  const names={'CPU Package':'Процессор','CPU Total':'Весь процессор','GPU Core':'Ядро GPU','GPU Memory':'Видеопамять','GPU Memory Controller':'Контроллер памяти','GPU Fan':'Вентилятор GPU','GPU Hot Spot':'Горячая точка GPU','GPU Memory Used':'Занято видеопамяти','GPU Memory Free':'Свободно видеопамяти','Temperature':'Температура'}
+ // Prefer total CPU/GPU sensors over a list of individual cores.
+ function defaults(){
+   const all=[...channels.values()]
+   if(mode==='test'){
+     const ids=channels.has('cpuC')||channels.has('cpuLoad')?
+       ['temp','cpuC','load','cpuLoad']:['dxLoad','temp','load','rate','watts','mhz','memoryC','pairs']
+     return [...new Set([...ids.map(id=>channels.get(id)),...all])]
+       .filter(c=>c&&!(c.id==='load'&&channels.has('dxLoad'))).slice(0,limit)
+   }
+   const priority=c=>c.label==='CPU Package'&&c.unit==='°C'?0:
+     c.label==='CPU Total'&&c.unit==='%'?1:
+     c.label==='GPU Core'&&c.unit==='%'?2:c.label==='GPU Core'&&c.unit==='°C'?3:
+     c.id==='ram-used'?4:c.unit==='°C'?5:6
+   return all.sort((a,b)=>priority(a)-priority(b)).slice(0,limit)
+ }
+ function toggle(c){
+   if(!c)return
+   if(selected.includes(c))selected=selected.filter(v=>v!==c)
+   else if(selected.length===limit){
+     hint.textContent='Уже открыты четыре графика. Закройте один кнопкой × или снимите выбор в списке.'
+     return
+   }else selected.push(c)
+   manual=true;pointer=null;hint.textContent=''
+   refresh()
+ }
  function refresh(){
-   if(!active){if(mode==='test')status.textContent='Пока нет показаний для графика.';return}
+   if(!channels.size){if(mode==='test')status.textContent='Пока нет показаний для графика.';return}
    if(mode==='test')status.textContent=''
    trend.hidden=false
+   if(!manual&&(mode==='test'||selected.length<limit))selected=defaults()
    for(const c of channels.values()){
      if(!c.button){
        let group=Array.from(menu.children).find(g=>g.dataset.source===c.source)
@@ -5282,44 +5388,70 @@ const InspectorUI=(()=>{
        c.title=Object.hasOwn(names,c.label)?names[c.label]:c.label
        b.innerHTML='<span>'+esc(c.title)+'</span><b></b>'
        b.title=c.label+' · '+c.unit
-       b.onclick=()=>{active=c;pointer=null;refresh()}
+       b.onclick=()=>toggle(c)
        group.append(b);c.button=b
      }
-     c.button.setAttribute('aria-pressed',String(c===active))
+     const index=selected.indexOf(c)
+     c.button.setAttribute('aria-pressed',String(index>=0))
+     c.button.dataset.slot=index+1
      c.button.lastElementChild.textContent=format(c.values[last])+' '+c.unit
    }
-   el('insp-channel').textContent=active.title+' · '+active.unit
-   el('insp-note').textContent=active.id==='dxLoad'&&!probing&&modeRanges[gpuMode]?
+   el('insp-channel').textContent='Графики · '+selected.length+' / '+limit
+   grid.dataset.count=selected.length
+   panels.forEach((p,i)=>{
+     const c=selected[i]
+     p.card.hidden=!c
+     if(!c)return
+     p.title.textContent=c.title+' · '+c.unit
+     p.origin.textContent=c.source;p.origin.title=c.source
+     p.canvas.setAttribute('aria-label',c.source+' · '+p.title.textContent)
+     p.remove.setAttribute('aria-label','Убрать график «'+p.title.textContent+'»')
+   })
+   el('insp-note').textContent=selected.some(c=>c.id==='dxLoad')&&!probing&&modeRanges[gpuMode]?
      'Полоса на графике показывает цель '+modeTargets[gpuMode]+' в DirectX 11. При нагреве тестер снижает нагрузку.':
-     'Пробелы означают, что в это время показаний не было. Среднее рассчитано по доступным замерам.'
+     'Выберите до четырёх датчиков в списке. Пробелы означают, что в это время показаний не было.'
    draw()
  }
  function draw(){
-   if(!active||trend.hidden||!dlg.open||!canvas.clientWidth)return
-   const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(2,window.devicePixelRatio||1)
-   const left=64,right=w-9,bottom=h-16,top=16
-   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
-   const ctx=canvas.getContext('2d')
-   ctx.scale(scale,scale)
-   const style=getComputedStyle(canvas),muted=style.getPropertyValue('--muted'),line=style.getPropertyValue('--line'),blue=style.getPropertyValue('--plot')
-   const dx=active.id==='dxLoad',end=times[last],seconds=Number(range.value)
-   let points=[],sum=0,n=0,min=Infinity,max=-Infinity
+   if(!selected.length||trend.hidden||!dlg.open)return
+   const seconds=Number(range.value)
+   windowIndices=[]
    for(let j=count-1;j>=0;j--){
-     const i=(last-j+capacity)%capacity,t=times[i],v=active.values[i]
-     if(seconds&&t<end-seconds)continue
-     points.push({t,v})
+     const i=(last-j+capacity)%capacity
+     if(!seconds||times[i]>=times[last]-seconds)windowIndices.push(i)
+   }
+   selected.forEach((c,i)=>plot(c,panels[i]))
+   hover(pointer)
+ }
+ function plot(active,panel){
+   const {canvas}=panel
+   const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(2,window.devicePixelRatio||1)
+   if(!w||!h)return
+   const left=w<380?48:64,right=w-7,bottom=h-11,top=11
+   panel.left=left;panel.width=right-left
+   const width=Math.round(w*scale),height=Math.round(h*scale)
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+   const ctx=canvas.getContext('2d')
+   ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h)
+   const style=getComputedStyle(canvas),muted=style.getPropertyValue('--muted'),line=style.getPropertyValue('--line'),blue=style.getPropertyValue('--plot').trim()
+   const dx=active.id==='dxLoad',end=times[last]
+   let sum=0,n=0,min=Infinity,max=-Infinity
+   for(const i of windowIndices){
+     const v=active.values[i]
      if(Number.isFinite(v)){min=Math.min(min,v);max=Math.max(max,v);sum+=v;n++}
    }
-   const start=points[0].t,pad=Math.max(1,(max-min)*.15)
+   const start=times[windowIndices[0]],pad=Math.max(1,(max-min)*.15)
    const low=active.unit==='%'||!n?0:Math.max(0,Math.floor(min-pad))
    const high=active.unit==='%'?100:n?Math.ceil(max+pad):1
-   const x=t=>left+(right-left)*(t-start)/Math.max(end-start,.001)
+   const x=i=>left+(right-left)*(times[i]-start)/Math.max(end-start,.001)
    const y=v=>bottom-(v-low)/(high-low)*(bottom-top)
-   el('insp-start').textContent=time(start);el('insp-end').textContent=time(end)
-   el('insp-stats').innerHTML=[['Сейчас',active.values[last]],['Минимум',min],['Среднее',sum/n],['Максимум',max]].map(([k,v])=>'<div>'+k+'<strong>'+format(v)+'</strong></div>').join('')
+   panel.start.textContent=time(start);panel.end.textContent=time(end)
+   panel.summary=n?n.toLocaleString('ru-RU')+' изм.':'Нет замеров'
+   ;[active.values[last],min,sum/n,max].forEach((v,i)=>panel.values[i].textContent=format(v))
    ctx.font='600 12px Manrope, sans-serif';ctx.textAlign='right';ctx.textBaseline='middle'
-   for(let i=0;i<5;i++){
-     const v=low+(high-low)*i/4
+   const divisions=h<136?2:4
+   for(let i=0;i<=divisions;i++){
+     const v=low+(high-low)*i/divisions
      ctx.fillStyle=muted;ctx.fillText(format(v),left-10,y(v),left-12)
      ctx.fillStyle=line;ctx.fillRect(left,y(v),right-left,1)
    }
@@ -5330,44 +5462,56 @@ const InspectorUI=(()=>{
    const gradient=ctx.createLinearGradient(0,0,0,bottom)
    gradient.addColorStop(0,blue+'55');gradient.addColorStop(1,blue+'00')
    ctx.strokeStyle=blue;ctx.lineWidth=2;ctx.lineJoin='round'
-   const dot=(p,r)=>{ctx.beginPath();ctx.arc(x(p.t),y(p.v),r,0,2*Math.PI);ctx.fillStyle=blue;ctx.fill()}
+   const dot=(p,r)=>{ctx.beginPath();ctx.arc(x(p),y(active.values[p]),r,0,2*Math.PI);ctx.fillStyle=blue;ctx.fill()}
    let from=null,prev=null
    function finish(){
-     if(!from)return
+     if(from===null)return
      if(from===prev)dot(prev,3)
      else{
-       ctx.stroke();ctx.lineTo(x(prev.t),bottom);ctx.lineTo(x(from.t),bottom)
+       ctx.stroke();ctx.lineTo(x(prev),bottom);ctx.lineTo(x(from),bottom)
        ctx.closePath();ctx.fillStyle=gradient;ctx.fill()
      }
      from=null
    }
-   for(const p of points){
-     if(!Number.isFinite(p.v)){finish();continue}
-     if(prev&&p.t-prev.t>5)finish()
-     if(!from){from=p;ctx.beginPath();ctx.moveTo(x(p.t),y(p.v))}
-     else ctx.lineTo(x(p.t),y(p.v))
-     prev=p
+   for(const i of windowIndices){
+     const value=active.values[i]
+     if(!Number.isFinite(value)){finish();continue}
+     if(prev!==null&&times[i]-times[prev]>5)finish()
+     if(from===null){from=i;ctx.beginPath();ctx.moveTo(x(i),y(value))}
+     else ctx.lineTo(x(i),y(value))
+     prev=i
    }
    finish()
-   let hint=n?n.toLocaleString('ru-RU')+' изм.':'Нет замеров за этот период'
-   if(pointer!==null){
-     const p=points.reduce((a,b)=>Math.abs(x(a.t)-pointer)<Math.abs(x(b.t)-pointer)?a:b)
-     ctx.fillStyle=muted;ctx.fillRect(x(p.t),top,1,bottom-top)
-     if(Number.isFinite(p.v))dot(p,4)
-     hint=time(p.t)+' · '+format(p.v)+' '+active.unit
-   }else if(Number.isFinite(active.values[last]))dot(points.at(-1),3)
-   el('insp-point').textContent=hint
+   if(Number.isFinite(active.values[last]))dot(last,3)
  }
- let scheduled=false
- canvas.onpointermove=e=>{
-   pointer=e.offsetX
-   if(scheduled)return
-   scheduled=true
-   requestAnimationFrame(()=>{scheduled=false;draw()})
+ // Synchronise the timestamp, even when a particular sensor has no value.
+ // Move only the cursor while hovering, without re-drawing thousands of samples.
+ function hover(fraction){
+   pointer=fraction
+   if(!windowIndices.length)return
+   const start=times[windowIndices[0]],duration=times[last]-start
+   let index=last
+   if(fraction!==null){
+     const target=start+Math.min(1,Math.max(0,fraction))*duration
+     let lo=0,hi=windowIndices.length-1
+     while(lo<hi){
+       const mid=(lo+hi)>>1
+       if(times[windowIndices[mid]]<target)lo=mid+1
+       else hi=mid
+     }
+     index=windowIndices[lo]
+     const before=windowIndices[lo-1]
+     if(lo>0&&target-times[before]<times[index]-target)index=before
+   }
+   selected.forEach((c,i)=>{
+     const p=panels[i]
+     p.cursor.hidden=fraction===null
+     if(fraction!==null)p.cursor.style.left=p.left+p.width*(times[index]-start)/Math.max(.001,duration)+'px'
+     p.point.textContent=fraction===null?p.summary:time(times[index])+' · '+format(c.values[index])+' '+c.unit
+   })
  }
- canvas.onpointerleave=()=>{pointer=null;draw()}
- new ResizeObserver(draw).observe(canvas)
- range.onchange=draw
+ new ResizeObserver(draw).observe(grid)
+ range.onchange=()=>{pointer=null;draw()}
  el('insp-reset').onclick=()=>{clear();status.textContent='Ждём следующий замер…'}
  el('insp-cancel').onclick=()=>{close();if(state==='running')cancel()}
  el('overviewMode').onclick=()=>show('overview')
@@ -5415,8 +5559,12 @@ const profiles={
  hdd:['HDD','HDD','Жёсткий диск',['Определение HDD','Чтение SMART','Выборочное чтение','Формирование отчёта'],'Только чтение'],
  mb:['Материнская плата','материнской платы','Материнская плата',['Определение модели','BIOS и процессор','Слоты и контроллеры','Формирование отчёта'],'Инвентаризация Windows']
 }
-const keys={temp:['Температура','°C','#ed7946','temp'],hotspot:['Hotspot','°C','#ed7946','temp'],load:['Загрузка','%','#2b81de','load'],mhz:['Частота ядра','МГц','#8262de','mhz'],watts:['Мощность','Вт','#0ca78e','watts'],rpm:['Вентилятор','об/мин','#5685ce','load'],memoryMhz:['Частота памяти','МГц','#7654d9','mhz'],memoryC:['Память','°C','#ed7946','temp'],rate:['Скорость','МиБ/с','#2795aa','mhz'],sec:['Время','с','#7493ab','time'],passes:['Проходы','','#427ed6','check'],errors:['Ошибки','','#e58638','help']}
+const keys={cpuC:['Температура CPU','°C','#ed7946','cpu'],cpuLoad:['Загрузка CPU','%','#2b81de','cpu'],temp:['Температура','°C','#ed7946','temp'],hotspot:['Hotspot','°C','#ed7946','temp'],load:['Загрузка','%','#2b81de','load'],mhz:['Частота ядра','МГц','#8262de','mhz'],watts:['Мощность','Вт','#0ca78e','watts'],rpm:['Вентилятор','об/мин','#5685ce','load'],memoryMhz:['Частота памяти','МГц','#7654d9','mhz'],memoryC:['Память','°C','#ed7946','temp'],rate:['Скорость','МиБ/с','#2795aa','mhz'],sec:['Время','с','#7493ab','time'],passes:['Проходы','','#427ed6','check'],errors:['Ошибки','','#e58638','help']}
 const labels={
+  cpuFpuChecks:'Сверено результатов FPU',cpuAvxChecks:'Сверено результатов AVX',cpuAvx2Checks:'Сверено результатов AVX2',cpuAvx512Checks:'Сверено результатов AVX-512F',cpuVectorErrors:'Ошибки FPU и AVX',
+  gpuPciePeakGen:'PCIe · поколение под нагрузкой, пик',gpuPciePeakWidth:'PCIe · линий под нагрузкой, пик',gpuMemoryBusBits:'Шина видеопамяти, бит',gpuVramPeakUsedMiB:'Занято VRAM, пик, МиБ',
+  vramAddressRounds:'Проходы VRAM с кодом Грея',vramWalkingRounds:'Проходы VRAM с бегущим битом',
+  cpuStopC:'Остановка по CPU, °C',cpuPeakC:'Максимум CPU, °C',gpuPeakC:'Максимум GPU, °C',combinedCpuErrors:'Ошибки CPU',combinedGpuErrors:'Ошибки GPU',combinedMatrices:'Сверено матриц CPU',
   cpuFp64Checks:'Элементов матрицы FP64 сверено',cpuFp64Errors:'Ошибки матрицы FP64',cpuFaultWorker:'Номер задания CPU',cpuFaultElement:'Элемент с расхождением',
   ramInversions:'Циклы инверсии ОЗУ',ramRestoredMiB:'Проверено после восстановления, МиБ',ramFaultOffset:'Смещение ошибки в буфере, байт',ramFaultBits:'Битов с расхождением',ramFaultPattern:'Шаблон при ошибке',
   vramRetentionRounds:'Проверки удержания VRAM',vramHostCoverageKiB:'Уникальные участки VRAM, сверенные на CPU, КиБ',
@@ -5507,9 +5655,9 @@ function visuals(device=null,example=null){
 const modeLabels=['','Щадящий','Стандартный','Интенсивный']
 const modeRanges=[null,[40,60],[70,85],[90,95]]
 const modeTargets=modeRanges.map(range=>range?range.join('–')+'%':'')
-let renderWidth=640,gpuMode=1,probing=false
+let renderWidth=640,gpuMode=1,probing=false,combined=false
 function setup(k,preferred=null) {
- probing=false;renderWidth=640;gpuMode=k==='gpu'&&conf.suggestedMode===3?3:1;gpuStats={}
+ combined=false;probing=false;renderWidth=640;gpuMode=k==='gpu'&&conf.suggestedMode===3?3:1;gpuStats={}
  kind=k;state='idle';result=null;device={};samples=[];idx=0;transfer='';write=false
  const p=profiles[k],options=[...conf.options[k]]
  seconds=k==='gpu'?(conf.seconds===1800?1800:1200):conf.seconds??options[0]
@@ -5560,7 +5708,7 @@ function updateHud(live,s){
 $('gpuToggle').onclick=()=>{foldHud=!foldHud;document.body.classList.toggle('compactHud',foldHud);updateHud(state==='running',samples.at(-1))}
 
 function render(){
- const run=state==='running',end=state==='done',last=samples.at(-1),pass=result?.state==='completed'
+ const run=state==='running',end=state==='done',last=samples.at(-1),pass=result?.state==='completed'||combined&&result?.state==='diagnostic'
  updateHud(run,last)
  const in3d=run&&!demo&&kind==='gpu'&&last?.phase==='render'
  document.body.classList.toggle('dxScene',in3d)
@@ -5570,7 +5718,7 @@ function render(){
  $('history').hidden=demo||kind==='mb'||!samples.length
  $('watch').disabled=run
  $('manual').disabled=$('logs').disabled=run
- $('dxDiagnostic').hidden=!(local()&&kind==='gpu'&&state==='idle')
+ $('combinedTest').hidden=$('dxDiagnostic').hidden=!(local()&&kind==='gpu'&&state==='idle')
  $('memoryDiagnostic').hidden=!(local()&&kind==='ram'&&state==='idle')
  $('safety').innerHTML=icon('shield',17)+(kind==='mb'?'Программа не меняет настройки BIOS.':extended()?'Без записи. За час может быть прочитана только часть диска.':kind==='hdd'?'Без записи на диск. Тест охватывает только выборку секторов.':kind==='ssd'?'Пробная запись включается только с вашего согласия.':kind==='ram'?'Тест охватывает только выделенную память.':'Контроль температуры и автоматическая остановка нагрузки.')
  document.body.classList.toggle('running',run)
@@ -5585,7 +5733,7 @@ function render(){
  const stages=[...profiles[kind][3]]
  if(extended())stages[2]='Последовательное чтение'
  if(write)stages.splice(2,0,'Запись и сверка файла')
- const outcomes=end&&!demo?stageEvidence(result):null
+ const outcomes=end&&!demo&&!combined?stageEvidence(result):null
  $('steps').innerHTML=stages.map((s,i)=>{
    const outcome=outcomes?.[i],done=outcome?outcome.ok:(pass||i<idx),active=run&&i===idx
    const phaseStart=active&&last?samples.find(sample=>phaseIndex(sample.phase)===idx)?.sec:0
@@ -5600,6 +5748,12 @@ function render(){
  const remaining=(disk()?'До лимита ':'Осталось ')+time(Math.max(0,seconds-secs))
  setText('status',run?(last?remaining:'Чтение сведений об устройстве…'):end?(transfer==='waitingTab'?'Ожидаем исходную вкладку сайта…':transfer==='manualTab'?'Откройте ссылку в исходном браузере.':transfer==='browser'?'Сводка передана во вкладку сайта.':transfer==='copied'?'Ссылка скопирована':transfer==='sent'?'Отчёт принят сервером':transfer==='retry'?'Не удалось отправить отчёт':transfer==='sending'?'Отправка отчёта…':result.reason.slice(0,125)):demo?'Демонстрация без нагрузки на оборудование':conf.online?(conf.buyer?'Заказ № ':'Объявление № ')+conf.listing:'Устройство определится при запуске')
  if(kind==='gpu'&&!demo)setText('options',probing?'Совместимость DirectX 11':seconds/60+' мин · '+renderWidth+' × '+renderWidth*9/16)
+ if(combined){
+   setText('options','CPU + GPU · 1 мин')
+   setText('stepTitle',run?'Совместная нагрузка':pass?'Проверка завершена':'Проверка остановлена')
+   setText('steps','Один поток CPU и вычисления GPU. При срабатывании защиты обе нагрузки остановятся.')
+   setText('sceneStatus','FP64 + OpenCL')
+ }
  if(probing){
    const ok=result?.state==='diagnostic'
    setText('sceneInfo','3 пары кадров')
@@ -5621,7 +5775,7 @@ function metrics() {
  }
  const last=samples.at(-1)
  const drawing=kind==='gpu'&&last?.phase==='render'
- const fields=kind==='gpu'||kind==='cpu'?['temp','load','mhz',drawing?'rate':'watts']:kind==='ram'?['temp','memoryC','rate','sec']:['temp','rate','errors','sec']
+ const fields=combined?['cpuC','temp','cpuLoad','load']:kind==='gpu'||kind==='cpu'?['temp','load','mhz',drawing?'rate':'watts']:kind==='ram'?['temp','memoryC','rate','sec']:['temp','rate','errors','sec']
  $('metrics').innerHTML=fields.map(k=>{
     const [label,unit,tone,pic]=drawing&&k==='rate'?['DirectX 11','пар/с','#2795aa','gpu']:keys[k]
     let value=k==='errors'?result?.results?.readErrors:last?.[k]
@@ -5629,7 +5783,7 @@ function metrics() {
     const mx=Math.max(1,...nums),mn=Math.min(0,...nums)
     let line=nums.length<2?'M0 26H102':'M'+nums.map((n,i)=>[100*i/(nums.length-1),34-(n-mn)/(mx-mn)*29].join(',')).join(' L')
     let graph=`<svg viewBox="0 0 102 40" class="chart" preserveAspectRatio="none"><defs><linearGradient id="t${k}" x2="0" y2="1"><stop stop-color="${tone}" stop-opacity=".24"/><stop offset="1" stop-color="${tone}" stop-opacity="0"/></linearGradient></defs><path d="${line} L100 40H0Z" fill="${nums.length<2?'none':'url(#t'+k+')'}"/><path d="${line}" stroke-width="2" fill="none" stroke="${tone}" ${nums.length<2?'stroke-dasharray="4 5" opacity=".36"':''}/></svg>`
-    return `<div class="card metric" style="--tone:${tone}"><div class="metriclabel">${icon(pic,18)}${kind==='ram'&&k==='temp'?'Температура CPU':kind==='ram'&&k==='memoryC'?'Температура ОЗУ':label}</div><div class="value">${value==null?'—':display(Math.round(value))}<small>${unit}</small></div>${graph}</div>`
+    return `<div class="card metric" style="--tone:${tone}"><div class="metriclabel">${icon(pic,18)}${combined&&['temp','load'].includes(k)?label+' GPU':kind==='ram'&&k==='temp'?'Температура CPU':kind==='ram'&&k==='memoryC'?'Температура ОЗУ':label}</div><div class="value">${value==null?'—':display(Math.round(value))}<small>${unit}</small></div>${graph}</div>`
  }).join('')
 }
 function cancel(){
@@ -5677,7 +5831,7 @@ function consent(){
    mb:'Соберём сведения BIOS и список контроллеров. Для проверки разъёмов нужны внешние устройства.',
    gpu:'Сверим 12 шаблонов в выделенном буфере VRAM до и после прогрева. Сравним результаты FP32 и целочисленных вычислений OpenCL, затем пары кадров DirectX 11. При перегреве или потере основного датчика нагрузка прекратится.',
    ram:'Проверим выделенный буфер по 12 шаблонам. Без датчика CPU возможна только малая выборка с неполным итогом. В Windows нельзя проверить всю ОЗУ или найти неисправную планку по отдельности.',
-   cpu:'Постепенно увеличим нагрузку. Сверим вычисления FP32, целые числа и SHA-256. При перегреве или потере основного датчика нагрузка прекратится.'
+   cpu:'Постепенно увеличим нагрузку. Сверим FP32, FP64, целые числа и SHA-256. При достаточном запасе по температуре добавим FPU и доступные инструкции AVX, AVX2 и AVX-512F. При перегреве или потере основного датчика нагрузка прекратится.'
  }[kind]||(extended()?'После SMART начнём читать диск последовательно без записи. По истечении часа остановимся, даже если прочитана только часть диска. Доля покрытия будет в отчёте.':'Сначала прочитаем SMART, затем проверим скорость чтения выборки секторов.')
  if(kind==='gpu'&&conf.buyer&&!conf.sellerPlan)return modal('Нет параметров продавца','<p>Обновите страницу заказа и запустите сверку заново. Без исходных настроек повторить тест нельзя.</p>',[['Закрыть',null]])
  modal('Перед запуском',`${kind==='gpu'?gpuSettings():''}${conf.updateStatus?'<p role="status">'+esc(conf.updateStatus)+(/не удалось/i.test(conf.updateStatus)?' '+helpLink(BBRecovery.byId('update')):'')+'</p>':''}<div class="notice"><b>${conf.buyer?'Сверка с паспортом продавца · ':''}${profiles[kind][0]}${kind==='gpu'?'':' · '+duration()}</b><br>${desc}</div>
@@ -5743,6 +5897,7 @@ function metricLabel(k){
  return labels[k]||k
 }
 function reading(k,v){
+ if(['cpuAvxChecks','cpuAvx2Checks','cpuAvx512Checks','cpuFpuChecks'].includes(k)&&v===0)return 'Пропущено'
  if(k==='extendedComplete'&&v!=null)return v===1?'Да':'Нет'
  if(k==='dxHresult'&&Number.isInteger(v))return '0x'+(v>>>0).toString(16).toUpperCase().padStart(8,'0')
  if(k==='readCoveragePct'&&Number.isFinite(v))return v.toLocaleString('ru-RU',{maximumFractionDigits:6})
@@ -5754,11 +5909,12 @@ function readings(){
  if(!samples.length)return '<p>Здесь появятся показания, которые вернёт устройство.</p>'
  let out={}
  const visible={gpu:['temp','hotspot','memoryC','load','mhz','memoryMhz','watts','rpm'],cpu:['temp','load','mhz','watts','rate'],ram:['temp','memoryC','rate'],ssd:['temp','rate'],hdd:['temp','rate'],mb:[]}
+ if(combined)visible.gpu.push('cpuC','cpuLoad')
  for(const k of visible[kind]){
    const [label,unit]=keys[k],nums=samples.map(s=>s[k]).filter(Number.isFinite)
-   out[(kind==='ram'&&k==='temp'?'Температура CPU':label)+', '+unit]=nums.length?Math.max(...nums):null
+   out[(combined&&['temp','load'].includes(k)?label+' GPU':kind==='ram'&&k==='temp'?'Температура CPU':label)+', '+unit]=nums.length?Math.max(...nums):null
  }
- if(kind==='gpu'){
+ if(kind==='gpu'&&!combined){
    for(const [name,phases] of [['OpenCL, GFLOP/s',['stress','bench']],['DirectX 11, пар/с',['render']]]){
      const rates=samples.filter(s=>phases.includes(s.phase)).map(s=>s.rate).filter(Number.isFinite)
      out[name]=rates.length?Math.max(...rates):null
@@ -5779,13 +5935,13 @@ function stageEvidence(r){
  }
  const model=r.model?{'Модель':r.model}:{}
  if(kind==='gpu'){
-   stage('Определение и проба OpenCL','gpuPreflightErrors gpuComputeUnits gpuPcieMaxGen gpuPcieMaxWidth availableRamMiB availableCommitMiB',r.model&&x.gpuPreflightErrors===0,x.gpuPreflightErrors>0,'','Пробное вычисление сверяется с эталоном до основной нагрузки.',model)
+   stage('Определение и проба OpenCL','gpuPreflightErrors gpuComputeUnits gpuPcieMaxGen gpuPcieMaxWidth gpuPciePeakGen gpuPciePeakWidth gpuMemoryBusBits gpuVramPeakUsedMiB availableRamMiB availableCommitMiB',r.model&&x.gpuPreflightErrors===0,x.gpuPreflightErrors>0,'','Пробное вычисление сверяется с эталоном до основной нагрузки.',model)
    const vram=warm=>{
      const key=warm?'vramWarmRounds':'vramInitialRounds'
      const rounds=x[key]
      const failure=x.vramErrors>0&&(warm?hasPhase('warmVram')||hasPhase('bench'):!hasPhase('warmVram')&&!hasPhase('bench'))
      const timing=warm?'warmVramSec':'vramSec'
-     const data=rounds!=null||x[timing]>0||failure?' vramBufferMiB vramSegments vramPatterns vramHostWords vramRetentionRounds vramHostCoverageKiB vramErrors':''
+     const data=rounds!=null||x[timing]>0||failure?' vramBufferMiB vramSegments vramPatterns vramHostWords vramRetentionRounds vramAddressRounds vramWalkingRounds vramHostCoverageKiB vramErrors':''
      stage(warm?'VRAM после прогрева':'VRAM до прогрева',key+' '+timing+data,
        rounds>=12&&x.vramPatterns===12&&x.vramHostWords>0&&x.vramErrors!=null,failure,
        rounds==null?'':counted(rounds,'проход','прохода','проходов'),
@@ -5809,9 +5965,9 @@ function stageEvidence(r){
  stage(profiles[kind][3][0],'',!!r.model,false,'','',model)
  if(kind==='cpu'){
    stage('Плавный прогрев','rampSec workers idleC stopC',hasPhase('ramp')&&hasPhase('stress'))
-   stage(x.cpuFp64Checks!=null?'FP32, FP64 и целые числа':'FP32 и целые числа','stressSec cpuFp64Checks cpuFp64Errors cpuFaultWorker cpuFaultElement cpuFloatChecks cpuFloatErrors cpuIntegerChecks cpuIntegerErrors stressLoad stressMhz stressWatts',
-     (x.cpuFp64Checks==null||(x.cpuFp64Checks>0&&x.cpuFp64Errors===0))&&x.cpuFloatChecks>0&&x.cpuFloatErrors===0&&x.cpuIntegerChecks>0&&x.cpuIntegerErrors===0&&hasPhase('bench'),
-     x.cpuFp64Errors>0||x.cpuFloatErrors>0||x.cpuIntegerErrors>0,'','Счётчики сверок включают все этапы нагрузки.')
+   stage(x.cpuFpuChecks!=null?'Сверка CPU · FPU и векторные инструкции':x.cpuFp64Checks!=null?'FP32, FP64 и целые числа':'FP32 и целые числа','stressSec cpuFpuChecks cpuAvxChecks cpuAvx2Checks cpuAvx512Checks cpuVectorErrors cpuFp64Checks cpuFp64Errors cpuFaultWorker cpuFaultElement cpuFloatChecks cpuFloatErrors cpuIntegerChecks cpuIntegerErrors stressLoad stressMhz stressWatts',
+     (x.cpuFp64Checks==null||(x.cpuFp64Checks>0&&x.cpuFp64Errors===0))&&!x.cpuVectorErrors&&x.cpuFloatChecks>0&&x.cpuFloatErrors===0&&x.cpuIntegerChecks>0&&x.cpuIntegerErrors===0&&hasPhase('bench'),
+     x.cpuVectorErrors>0||x.cpuFp64Errors>0||x.cpuFloatErrors>0||x.cpuIntegerErrors>0,'','Счётчики сверок включают все этапы нагрузки.')
    stage('Бенчмарк SHA-256','benchSec sha256MiBs shaErrors',x.sha256MiBs>0&&x.shaErrors===0,x.shaErrors>0)
  }else if(kind==='ram'){
    stage('Запись и сверка ОЗУ','bufferMiB ramPatterns ramVerifiedMiB ramInversions ramRestoredMiB ramFaultOffset ramFaultBits ramFaultPattern ramErrors fillSec verifySec availableRamMiB availableCommitMiB',
@@ -5855,6 +6011,7 @@ function disclosure(title,body,detail='',tone='',open=false){
 }
 function evidence(r){
  const x=r.results||{},complete=r.state==='completed'
+ if(r.plan?.combined)return '<h3>Совместная нагрузка</h3>'+disclosure('Измерения CPU и GPU',rows({...x,'Совместных циклов':r.passes||0,...r.facts}), '', '',true)
  if(r.plan?.dxProbe)return '<h3>Подробности</h3>'+disclosure('Измерения DirectX',rows({...x,...r.facts}), '', '',true)
  const stages=stageEvidence(r).map(stage=>{
    const label=stage.fault?'Ошибка':stage.ok?'Готово':stage.partial?'Частично':'Нет данных'
@@ -5936,7 +6093,7 @@ function report(){
  if(conf.pages&&['browser','retry','copied','waitingTab','manualTab'].includes(transfer))actions.push(['Скопировать ссылку',()=>{send('copyReturn');return false},'secondary'])
  if(!conf.online)actions.push(['Новая проверка',()=>setup(kind)])
  const incomplete=!['completed','diagnostic'].includes(r.state),fault=r.state==='fault'
- const title=demo?'Пример отчёта':r.severity==='critical'?'Защитная остановка':r.severity==='review'?'Нужна диагностика':r.results?.dxErrors>0?'Требуется диагностика':r.state==='diagnostic'?'Совместимость DirectX 11':fault?'Ошибка проверки':!incomplete?'Отчёт о проверке':
+ const title=demo?'Пример отчёта':r.severity==='critical'?'Защитная остановка':r.severity==='review'?'Нужна диагностика':r.results?.dxErrors>0?'Требуется диагностика':r.state==='diagnostic'&&r.plan?.combined?'Проверка CPU + GPU':r.state==='diagnostic'?'Совместимость DirectX 11':fault?'Ошибка проверки':!incomplete?'Отчёт о проверке':
    r.elapsed>0||r.passes||r.results?.gpuPreflightErrors?'Проверка неполная':'Проверка не началась'
  const next=incomplete&&!demo?BBRecovery.resolve(r):null
  const summary='<div class="notice '+(incomplete?'warning':'')+'"><b>'+esc(r.model||profiles[kind][0])+'</b><p>'+esc(r.reason)+'</p>'+
@@ -5945,7 +6102,7 @@ function report(){
  const transport=transfer==='retry'?'<p>Отправка не удалась. Сохраните локальный отчёт перед повторной отправкой. '+helpLink(BBRecovery.byId(conf.pages?'return':'send'))+'</p>':
    conf.pages&&['browser','copied','waitingTab','manualTab'].includes(transfer)?'<p>'+({browser:'Отчёт передан. Вернитесь во вкладку ByteBridge.',waitingTab:'Вернитесь во вкладку ByteBridge и оставьте тестер открытым. Разрешите сайту доступ к локальной сети для получения отчёта.',manualTab:'Вкладка не ответила.',copied:'Ссылка скопирована. Вставьте её в адресную строку исходного браузера.'}[transfer])+(transfer==='copied'?'':' Если страница не обновилась, скопируйте ссылку и откройте её в том же браузере и профиле, где начали проверку.')+'</p>':''
  const tools=demo?'':'<div class="tools"><button class="link" id="reportDetails">'+(r.missing?.length?'Ограничения · '+r.missing.length:'Подробности')+icon('right',14)+'</button><button class="link" id="reportLogs">Журналы</button><button class="link" id="reportManual">Инструкция</button></div>'
- const planInfo=kind==='gpu'&&!r.plan?.dxProbe&&r.plan?.seconds?'<p><b>Профиль GPU</b> · '+esc(r.plan.seconds/60)+' мин · '+modeLabels[r.plan.gpuMode||1]+' · DirectX 11 · '+esc(r.plan.renderWidth||640)+' × '+esc((r.plan.renderWidth||640)*9/16)+'</p>':''
+ const planInfo=r.plan?.combined?'<p>Локальная диагностика · 60 с · без оценки и паспорта</p>':kind==='gpu'&&!r.plan?.dxProbe&&r.plan?.seconds?'<p><b>Профиль GPU</b> · '+esc(r.plan.seconds/60)+' мин · '+modeLabels[r.plan.gpuMode||1]+' · DirectX 11 · '+esc(r.plan.renderWidth||640)+' × '+esc((r.plan.renderWidth||640)*9/16)+'</p>':''
  const level=r.severity==='review'?'<p>Оба кадра одинаковы. Одна точка нарушила правило модели. Проверка приостановлена без оценки. Сохраните отчёт и снимки для разбора. Автоматического продолжения нет.</p>':r.severity==='critical'?'<p>Нагрузка остановлена. Не повторяйте тест до выяснения причины. Оценка не выставлена.</p>':r.severity==='warning'?'<p>Проверка завершена с замечаниями. '+(r.results?.rateChangePct<=-5?'Скорость снизилась на '+esc(Math.abs(r.results.rateChangePct))+'%. ':'')+(r.missing?.length?'Список недоступных показателей есть в подробностях.':'')+'</p>':''
  const measured=kind==='gpu'?directXLoadSummary(r):''
  const memoryInfo=kind==='gpu'&&r.results?.vramBufferMiB&&r.results?.vramLimit?'<p>Буфер VRAM · '+esc(r.results.vramBufferMiB)+' МиБ. Ограничение — '+['','свободная ОЗУ','запас выделения Windows','доступная видеопамять','общая память или неизвестный бюджет','предел тестера','половина памяти OpenCL'][r.results.vramLimit]+'. Проверен только выделенный буфер.'+(r.results.vramLimit<=2?' Чтобы увеличить буфер, закройте лишние программы и вкладки до запуска. Оставьте вкладку объявления открытой.':'')+'</p>':''
@@ -5966,6 +6123,22 @@ function report(){
 }
 $('manual').onclick=()=>send('manual')
 $('logs').onclick=()=>send('logs')
+$('combinedTest').onclick=()=>{
+ if(!local()||kind!=='gpu'||state!=='idle')return
+ modal('CPU + GPU · 1 мин',`<p>Программа одновременно проверит вычисления процессора и дискретной видеокарты. Сохраните работу и подключите питание.</p>
+   <p><b>Не запускайте при перегреве, сбоях питания или необъяснённых ошибках.</b> Под нагрузкой компьютер может зависнуть или выключиться.</p>
+   <p>Оба датчика температуры обязательны. При потере контроля или достижении предела нагрузка остановится. Результат останется на компьютере. Проверка не подтверждает исправность блока питания.</p>
+   <label><input id="allowCombined" type="checkbox"> Я сохранил работу и готов к проверке</label>`,[
+   ['Отмена',null,'secondary'],['Запустить на 1 минуту',()=>{
+     if(!local()||kind!=='gpu'||state!=='idle'||!$('allowCombined').checked)return false
+     combined=true;seconds=60;state='running';samples=[];result=null;idx=0;render()
+     send('start',{plan:{kind:'gpu',seconds:60,combined:true,write:false},consent:true,share:false,combinedConsent:true})
+   }]
+ ])
+ const button=$('dialogActions').querySelector('.primary')
+ button.disabled=true
+ $('allowCombined').onchange=e=>button.disabled=!e.target.checked
+}
 $('dxDiagnostic').onclick=()=>{
  if(!local()||kind!=='gpu'||state!=='idle')return
  modal('Совместимость DirectX 11','<p>Программа проверит три пары кадров, включая сцену № 1991 с исправленным швом. Это краткая нагрузка на видеокарту. Сохраните работу и подключите питание.</p><p><b>При перегреве, зависаниях или искажениях изображения не запускайте проверку. Если ошибка повторится, сохраните JSON и прекратите диагностику.</b></p><p>При расхождении кадры сохранятся на компьютере. Результат останется локальным, без оценки и паспорта.</p>',[
@@ -5982,9 +6155,9 @@ $('memoryDiagnostic').onclick=()=>{
    ['Отмена',null,'secondary'],['Открыть диалог Windows',()=>{if(local()&&kind==='ram'&&state==='idle')send('memoryDiagnostic')}]
  ])
 }
-$('help').onclick=()=>modal(brandTitle(true),'<p><b>Версия '+esc(conf.build||'1.1.1')+' · Windows 10 и 11 x64</b></p><p>Откройте «Мой компьютер», чтобы посмотреть характеристики и датчики без стресс-теста. Во время проверки и после неё доступны «Графики».</p><p>В локальном режиме выберите категорию. Для объявления или заказа она уже задана. Перед нагрузкой сохраните работу и проверьте питание.</p><p>Модель в 3D условная. Потяните её мышью для поворота, дважды нажмите для сброса ракурса. Анимация реагирует на нагрузку. Во время графического теста DirectX 11 рендерит и сверяет кадры отдельно, а на панели видна скорость сверки пар.</p><p>Для GPU нужны OpenCL, DirectX 11 и доступ к температуре выбранного адаптера. Датчики CPU и SPD могут потребовать установленный PawnIO. Программа не устанавливает драйвер и не меняет частоты или напряжение.</p><p>Esc останавливает проверку, когда нет открытого окна. Сохранить отчёт можно по её окончании. В локальном режиме доступны последовательное чтение накопителя и отдельная диагностика ОЗУ средствами Windows.</p>'+ (demo?'<p class="notice">Браузер показывает ускоренный пример с вымышленными показателями. Реальная проверка доступна только в установленном клиенте Windows.</p>':''),local()&&!conf.portable&&state==='idle'?[['Обновления',()=>{updateSettings();return false}]]:[])
+$('help').onclick=()=>modal(brandTitle(true),'<p><b>Версия '+esc(conf.build||'1.2.0')+' · Windows 10 и 11 x64</b></p><p>Откройте «Мой компьютер», чтобы посмотреть характеристики и датчики без стресс-теста. Во время проверки и после неё доступны «Графики».</p><p>В локальном режиме выберите категорию. Для объявления или заказа она уже задана. Перед нагрузкой сохраните работу и проверьте питание.</p><p>Модель в 3D условная. Потяните её мышью для поворота, дважды нажмите для сброса ракурса. Анимация реагирует на нагрузку. Во время графического теста DirectX 11 рендерит и сверяет кадры отдельно, а на панели видна скорость сверки пар.</p><p>Для GPU нужны OpenCL, DirectX 11 и доступ к температуре выбранного адаптера. Датчики CPU и SPD могут потребовать установленный PawnIO. Программа не устанавливает драйвер и не меняет частоты или напряжение.</p><p>Esc останавливает проверку, когда нет открытого окна. Сохранить отчёт можно по её окончании. В локальном режиме доступны последовательное чтение накопителя и отдельная диагностика ОЗУ средствами Windows.</p>'+ (demo?'<p class="notice">Браузер показывает ускоренный пример с вымышленными показателями. Реальная проверка доступна только в установленном клиенте Windows.</p>':''),local()&&!conf.portable&&state==='idle'?[['Обновления',()=>{updateSettings();return false}]]:[])
 function updateSettings(){
- modal('Обновления',`<div class="notice"><b>ByteBridge Hardware Tester · ${esc(conf.build||'1.1.1')}</b><p>${esc(conf.updateStatus||'Проверяем при каждом запуске.')}</p></div>
+ modal('Обновления',`<div class="notice"><b>ByteBridge Hardware Tester · ${esc(conf.build||'1.2.0')}</b><p>${esc(conf.updateStatus||'Проверяем при каждом запуске.')}</p></div>
  <label><input type="checkbox" id="automatic" ${conf.automatic?'checked':''}> Устанавливать автоматически при запуске</label>
  <p>Тестер проверяет обновления при запуске с сайта и с ярлыка. Во время теста обновления отключены.</p>`,
  [['Отмена',null,'secondary'],['Сохранить и проверить',()=>{
