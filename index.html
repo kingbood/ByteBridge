@@ -2996,7 +2996,7 @@ globalThis.BBRecovery=(()=>{
 .bc-card .bc-full{color:inherit;background:transparent;margin:0;padding:0}
 .bc-card .bc-full>summary{cursor:pointer;display:list-item;padding:11px 0;font-weight:800;font-size:14px;color:inherit;text-align:center}
 .bc-card .bc-title{margin:18px 0 8px;font-size:17px;font-weight:800}
-@container(max-width:470px){
+@container(max-width:352px){
  .bc-head,.bc-pair{grid-template-columns:1fr 1fr 1fr;gap:4px}
  .bc-head .bc-label{display:none}
  .bc-pair .bc-label{grid-column:1/-1;text-align:center}
@@ -3057,6 +3057,19 @@ globalThis.BBRecovery=(()=>{
  .bb-order-product .bb-gallery{grid-area:auto;grid-row:2}
  .bb-order-check{grid-row:3}
  .bb-order-about{grid-row:4}
+}
+</style><style>@media(min-width:761px){
+ .bb-order-page:has(.buybox>details):has(.bc-card):not(:has(.bc-full[open],.buybox>details[open])) {
+   grid-template-rows:auto min-content auto auto;
+   & .bb-order-product,& .bb-order-about{display:contents}
+   & .bb-gallery{grid-area:2/1}
+   & .buybox{grid-area:3/1;margin-bottom:0;align-self:end}
+   & .description{grid-area:4/1}
+   & .bb-order-check{grid-area:2/2/4/3;align-self:stretch}
+   & :is(.bb-buyer,.bb-compare){grid-template-rows:1fr}
+   & .bc-card{display:flex;flex-direction:column}
+   & .bc-card>.bc-pair{flex:1}
+ }
 }
 </style></head>
 <body>
