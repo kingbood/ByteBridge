@@ -1,119 +1,134 @@
-import {gpu,software,model,poses} from "./cloud.js";
-
-const {min,max,sin,cos,hypot,PI,random}=Math;
-const clamp=x=>max(0,min(1,x));
-const ease=x=>x*x*(3-2*x);
-const low=navigator.deviceMemory<=4||innerWidth<700;
-const pixel=()=>min(devicePixelRatio||1,low?1.4:1.75);
-const motion=matchMedia("(prefers-reduced-motion: reduce)");
-function sceneCloud(stage,changed){
-  const which=+stage.dataset.model;
-  const [pitch,yaw,roll,width,height]=poses[which];
-  let canvas,engine,basic=false,inside=false,x=0,y=0,entry=performance.now(),duration=970;
-  const v={power:0,mx:0,my:0,lagX:0,lagY:0};
-  function shape(){
-    const n=(basic?.24:low?.55:1)*(which<6?.52:1);
-    engine.set(model(which,n,+(stage.dataset.lit||5)));
+import {model,poses} from './cloud.js?v=flow1'
+import {night} from './night.js'
+const {sin,cos,min,max,hypot,random,PI}=Math
+function ease(t){t=min(1,max(0,t));return t*t*(3-2*t)}
+// One persistent set of grains. Each grain has a position in every chapter.
+function layouts(n){
+ const first=[[.5,.51,.58],[.49,.16,.28],[.74,.84,.42],[.22,.81,.33],[.17,.23,.31],[.82,.21,.30]]
+ const pool=[0,1,2,3,4,5,8,9].map(k=>model(k,.8))
+ const street=night()
+ return [0,1,2,3].map(step=>{
+  const out=new Float32Array(n*9)
+  for(let i=0;i<n;i++){
+   const k=step?step+4:i<n*.39?0:1+i%5
+   const a=step===1?street:pool[k],j=Math.floor((i*.61803398875%1)*a.length/8)*8
+   const [x,y,size]=step?[.5,.5,step===1?1:.94]:first[k]
+   const [pitch,yaw,roll,width]=step===1?[0,0,0,360]:poses[step?k+2:k]
+   const scale=size/width
+   let X=a[j],Y=a[j+1],Z=a[j+2]
+   const yy=Y*cos(pitch)-Z*sin(pitch),zz=Y*sin(pitch)+Z*cos(pitch)
+   const xx=X*cos(yaw)-zz*sin(yaw),z=X*sin(yaw)+zz*cos(yaw)
+   const f=scale*600/(600-z)
+   const lum=max(a[j+4],a[j+5],a[j+6])
+   out.set([x+(xx*cos(roll)-yy*sin(roll))*f,y-(xx*sin(roll)+yy*cos(roll))*f,z*scale,
+      min(1,step===1?.14+.9*lum:.17+.81*lum),k,a[j+3],X-a[j+3],Y,f],9*i)
   }
-  function resize(){
-    v.w=stage.clientWidth;v.h=stage.clientHeight;
-    v.pixel=basic?1:pixel();
-    canvas.width=Math.round(v.w*v.pixel);canvas.height=Math.round(v.h*v.pixel);
-    v.scale=min(v.w*.82/width,v.h*.86/height)*(which===0?.85:1);
-    v.cx=v.w*.5;v.cy=v.h*.5;
-    if(innerWidth<761)v.scale*=1.08;
-    if(which===0){v.cx+=v.scale*16;v.cy+=v.scale*12}
-    v.radius=Math.sqrt(3)*max(24,min(80,v.scale*19));
-    v.pointSize=max(1.34,v.scale*.69+.65)*(basic?1.33:low?1.25:1);
-    if(which<6)v.pointSize*=.85;
-  }
-  function create(fallback=false){
-    canvas=document.createElement("canvas");
-    stage.replaceChildren(canvas);
-    let gl;
-    if(!fallback){
-      try{
-        gl=canvas.getContext("webgl",{antialias:false,depth:false,stencil:false,alpha:true,powerPreference:"low-power"});
-        if(gl)engine=gpu(canvas,gl);
-      }catch{gl?.getExtension("WEBGL_lose_context")?.loseContext();return create(true)}
-    }
-    basic=!gl;
-    if(basic)engine=software(canvas);
-    else canvas.onwebglcontextlost=e=>{e.preventDefault();create(true);changed()};
-    canvas.dataset.renderer=basic?"canvas":"webgl";
-    canvas.onpointermove=e=>{
-      const r=canvas.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;inside=true;
-    };
-    canvas.onpointerout=canvas.onpointercancel=()=>{inside=false};
-    resize();shape();
-  }
-  create();
-  return {
-    resize,
-    update(){shape();duration=530;entry=performance.now()},
-    draw(time,now,dt,scatter,frozen){
-      const on=inside&&!frozen;
-      if(on){
-        const gain=v.power?1-Math.exp(-dt/26):1;
-        const dx=(v.mx-x)*gain,dy=(v.my-y)*gain;
-        v.mx-=dx;v.my-=dy;v.lagX+=dx;v.lagY+=dy;
-        const lag=v.power?Math.exp(-dt/76)*min(1,v.radius*.68/max(1,hypot(v.lagX,v.lagY))):0;
-        v.lagX*=lag;v.lagY*=lag;
-      }
-      v.power+=((on?1:0)-v.power)*(1-Math.exp(-dt/(on?58:85)));
-      if(frozen||(!on&&v.power<.003))v.power=v.lagX=v.lagY=0;
-      v.time=time;
-      v.burst=frozen?0:max(scatter,1-ease(clamp((now-entry)/duration)));
-      v.pitch=pitch+.052*sin(time*.71)+v.power*(v.my/v.h-.5)*.24;
-      v.yaw=yaw+.102*sin(time*.6)-v.power*(v.mx-v.cx)/v.w*.38;
-      v.roll=roll+.028*sin(time*.5)+.095*v.burst;
-      engine.draw(v);
-    },
-    dispose(){canvas.onwebglcontextlost=null;engine.dispose();canvas.remove()}
-  };
+  return out
+ })
 }
-
-class AboutStory extends HTMLElement {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+class Story extends HTMLElement{
  connectedCallback(){
-  const nodes=[...this.querySelectorAll('bb-cloud')]
-  let paused=motion.matches, frame=0, last=0, t=0
-  const pause=this.querySelector('.bb-pause')
-  const label=()=>{pause.textContent=paused?'▷  Запустить':'Ⅱ  Пауза';for(const n of nodes)n.style.animationPlayState=paused?'paused':'running'}
-  label()
-  pause.onclick=()=>{paused=!paused;label();request()}
-  const request=()=>{if(!frame)frame=requestAnimationFrame(draw)}
+  const stages=[...this.querySelectorAll('.bb-art')]
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{alpha:true})
+  cv.setAttribute('aria-hidden','true');this.append(cv)
+  const tiny=innerWidth<750||navigator.deviceMemory<=4
+  const n=tiny?12500:25000,clouds=layouts(n)
+  const grains=Array.from({length:n},(_,i)=>{
+   const a=random()*2*PI,r=random()**.6
+   return [cos(a)*r,sin(a)*r,random()**3,random()]
+  })
+  let paused=reduce.matches,last=0,frame=0,time=0,mx=-1e4,my=0,previous=0,direction=1
+  const button=this.querySelector('.bb-pause')
+  function label(){button.textContent=paused?'▷  Запустить':'Ⅱ  Пауза'}
+  label();button.onclick=()=>{paused=!paused;label();request()}
+  function request(){if(!frame)frame=requestAnimationFrame(draw)}
+  function move(e){mx=e.clientX;my=e.clientY;request()}
+  function leave(){mx=-1e4}
   function draw(now){
    frame=0
-   if(!paused&&now-last<30){request();return}
-   const dt=min(70,now-last);last=now
-   if(!paused)t+=dt/1000
-   let moving=false
-   for(const node of nodes){
-    if(!node.cloud)continue
-    const b=node.getBoundingClientRect()
-    if(b.bottom<0||b.top>innerHeight)continue
-    moving=true
-    const amount=ease(clamp(max(-b.top,b.bottom-innerHeight)/b.height*.94))
-    node.cloud.draw(t,now,dt,amount,paused)
+   if(!paused&&now-last<32){request();return}
+   time+=paused?0:min(65,now-last)/1000;last=now
+   const root=cv.parentNode.getBoundingClientRect()
+   if(root.bottom<0||root.top>innerHeight)return
+   const mobile=innerWidth<=800
+   const top=max(0,-root.top),h=min(innerHeight,root.height-top),w=root.width
+   const px=min(devicePixelRatio*1.25,2,Math.sqrt(2350000/(innerHeight*w)))
+   const cw=Math.round(w*px),ch=Math.round(innerHeight*px)
+   if(cv.width!==cw||cv.height!==ch){
+    cv.width=cw;cv.height=ch;cv.style.width=w+'px';cv.style.height=innerHeight+'px'
    }
-   if(moving&&!paused)request()
+   cv.style.transform='translateY('+top+'px)'
+   const y0=root.top+top
+   ctx.setTransform(px,0,0,px,0,0);ctx.clearRect(0,0,w,innerHeight)
+   ctx.fillStyle=getComputedStyle(button).color
+   const panels=stages.map(el=>{
+    const b=el.getBoundingClientRect()
+    return {x:b.left-root.left+b.width/2,y:b.top-y0+b.height/2,size:b.width}
+   })
+   const mid=innerHeight*(mobile?.35:.55)-y0
+   let left=0
+   while(left<2&&panels[left+1].y<mid)left++
+   const A=panels[left],B=panels[left+1]
+   const progress=(mid-A.y)/(B.y-A.y)
+   const p=left+progress
+   if(Math.abs(p-previous)>.0005)direction=p>previous?1:-1
+   previous=p
+   const t=mobile?(progress-.17)/.64:(progress-.21)/.58
+   const R=A.size,unit=max(1.25,min(2.55,R*.0039))
+   function paint(index,blend){
+    const from=clouds[index],to=clouds[min(3,index+1)]
+    const a=panels[index],b=panels[min(3,index+1)]
+    const c=cos(time*2.7),s=sin(time*2.7)
+    const cf=cos(time*.65),sf=sin(time*.65)
+    const tilt=.105*sin(time*.78),bob=sin(time*1.13)
+    for(let i=0;i<n;i++){
+     const [u,v,lag,noise]=grains[i]
+     // The leading core arrives first. Slower grains trace its arc in reverse on scroll-up.
+     const q=blend*1.32-.32*(direction===1?lag:1-lag)
+     const travel=ease((q-.26)/.48)
+     const gather=ease(q/.33)*(1-ease((q-.67)/.33))
+     const offset=4*travel*(1-travel)
+     const k=9*i,d=q<.5?from:to,layer=d[k+4]
+     const angle=tilt*d[k+2],z=d[k+1]-.5
+     let dx=d[k]-.5+angle,dy=z+.013*sin(time*1.14+layer*2.4)
+     if(layer===0&&d[k+5]){
+      const spin=d[k+5]>0?sf:-sf
+      const x=d[k+6]*(cf-1)-d[k+7]*spin,y=d[k+7]*(cf-1)+d[k+6]*spin
+      dx+=(.835*x+.47*y)*d[k+8]
+      dy+=(.285*x-.81*y)*d[k+8]
+     }
+     if(index===1&&q<.5||index===0&&q>=.5)dy=z+.009*bob
+     const ball=(.048+.025*lag)*gather
+     let x=a.x+(b.x-a.x)*travel+offset*(mobile?w*.44:0)+R*(dx*(1-gather)+(c*u-s*v)*ball)
+     let y=a.y+(b.y-a.y)*travel+R*(dy*(1-gather)+(s*u+c*v)*ball+offset*.125*(travel-.5))
+     if(y<0||y>h)continue
+     if(!paused&&mx>0){
+      const X=x-mx+root.left,Y=y-my+y0,F=max(0,1-(X*X+Y*Y)/(.043*R*R))
+      x+=F*F*(.22*X+6*(noise-.5));y+=F*F*(.22*Y+6*(lag-.5))
+     }
+     const size=unit*(.56+.72*noise)*(1-.32*gather)
+     ctx.globalAlpha=min(1,d[k+3]*(.82+.28*noise)*(1-.59*gather))
+     ctx.fillRect(x,y,size,size)
+    }
+   }
+   if(paused){
+    for(let i=0;i<4;i++)if(panels[i].y+R/2>0&&panels[i].y-R/2<h)paint(i,0)
+   }else{paint(left,t);request()}
   }
-  const visible=new IntersectionObserver(entries=>{
-   for(const e of entries){
-    const n=e.target
-    if(e.isIntersecting)n.cloud??=sceneCloud(n,request)
-    else {n.cloud?.dispose();n.cloud=null}
-   }
-   request()
-  },{rootMargin:'80px'})
-  const size=new ResizeObserver(entries=>{for(const e of entries)e.target.cloud?.resize();request()})
-  for(const n of nodes){visible.observe(n);size.observe(n)}
-  addEventListener('scroll',request,{passive:true})
+  const resize=new ResizeObserver(request)
+  resize.observe(this)
+  addEventListener('scroll',request,{passive:true});addEventListener('resize',request)
+  this.addEventListener('pointermove',move);this.addEventListener('pointerleave',leave)
+  const theme=new MutationObserver(request)
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
   this.cleanup=()=>{
-   visible.disconnect();size.disconnect();removeEventListener('scroll',request)
-   cancelAnimationFrame(frame);for(const n of nodes){n.cloud?.dispose();n.cloud=null}
+   cancelAnimationFrame(frame);resize.disconnect();theme.disconnect()
+   removeEventListener('scroll',request);removeEventListener('resize',request)
+   this.removeEventListener('pointermove',move);this.removeEventListener('pointerleave',leave)
+   cv.remove()
   }
  }
  disconnectedCallback(){this.cleanup?.()}
 }
-customElements.define('bb-story',AboutStory)
+customElements.define('bb-story',Story)
