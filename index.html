@@ -2657,16 +2657,16 @@ background:radial-gradient(ellipse at 92% -12%,#1bdcba21,transparent 58%),var(--
 .bbWaiting{position:fixed;background:var(--bg)}
 .bb-pending-img{background:center/58px auto no-repeat url('./public/loader-light.svg')!important;min-width:60px;min-height:48px}
 .dark .bb-pending-img{background-image:url('./public/loader-dark.svg')!important}
-.ad-shell{--ad:#135faa;--ad-bg:#f1f5fa;--ad-active:#e2efff;--ad-orange:#b24b0a;--ad-rule:#dfe6ef;--ad-text:#13283d;--ad-muted:#516478;--ad-card:white;display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;align-items:start;color:var(--ad-text);font-size:14px;line-height:1.45;margin:22px auto 42px;max-width:1600px}
-.dark .ad-shell{--ad:#ffab70;--ad-bg:#212122;--ad-active:#37291f;--ad-orange:#ffad71;--ad-rule:#303033;--ad-text:#faf9f7;--ad-muted:#afaead;--ad-card:#19191b}
+.ad-shell{--ad:#135faa;--ad-bg:#f1f5fa;--ad-active:#e2efff;--ad-blue:#1769bd;--ad-rule:#dfe6ef;--ad-text:#13283d;--ad-muted:#516478;--ad-card:white;display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;align-items:start;color:var(--ad-text);font-size:14px;line-height:1.45;margin:22px auto 42px;max-width:1600px}
+.dark .ad-shell{--ad:#80bfff;--ad-bg:#212122;--ad-active:#152e4c;--ad-blue:#66acff;--ad-rule:#303033;--ad-text:#faf9f7;--ad-muted:#afaead;--ad-card:#19191b}
 .ad-nav,.ad-main>section,.ad-split>section,.ad-metrics>button{display:block;min-width:0;background:var(--ad-card);border:1px solid var(--ad-rule);border-radius:16px;padding:20px;text-align:left}
 .ad-nav{padding:10px;position:sticky;top:88px;max-height:calc(100svh - 104px);overflow:auto}
 .ad-nav strong{display:flex;align-items:center;gap:8px;letter-spacing:-.7px;padding:13px 10px 20px;font-size:17px}
-.ad-nav i{font:800 9px Manrope;letter-spacing:1px;color:var(--ad-orange);border:1px solid;border-radius:5px;padding:3px 4px}
+.ad-nav i{font:800 9px Manrope;letter-spacing:1px;color:var(--ad-blue);border:1px solid;border-radius:5px;padding:3px 4px}
 .ad-nav button{width:100%;padding:11px 10px;justify-content:flex-start;gap:11px;color:var(--ad-muted);border-radius:9px;font-size:13px}
 .ad-nav button:nth-child(6),.ad-nav button:nth-child(12){margin-top:11px}
 .ad-nav button[aria-current],.ad-nav button:hover,.ad-btn:hover,.ad-shell .ad-pill{background:var(--ad-active);color:var(--ad)}
-.ad-nav em{font:700 11px Manrope;color:var(--ad-orange);margin-left:auto}
+.ad-nav em{font:700 11px Manrope;color:var(--ad-blue);margin-left:auto}
 .ad-main{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .ad-shell h1,.ad-shell h2,.ad-shell p{margin:0;color:inherit;letter-spacing:-.035em;text-transform:none;font:800 30px/1.26 Manrope}
 .ad-shell h2{font-size:17px;margin-bottom:12px}
@@ -2685,10 +2685,10 @@ background:radial-gradient(ellipse at 92% -12%,#1bdcba21,transparent 58%),var(--
 .ad-metrics button:hover{border-color:var(--ad);transform:translateY(-2px)}
 .ad-bars{display:flex;gap:9px;height:142px;align-items:end;background:repeating-linear-gradient(0deg,transparent 0 34px,var(--ad-rule) 35px 36px) 0 -11px}
 .ad-bars div{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
-.ad-bars i{display:block;width:70%;max-width:38px;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffbd87,#e87836)}
+.ad-bars i{display:block;width:70%;max-width:38px;border-radius:6px 6px 2px 2px;background:linear-gradient(#83c5ff,#2176d7)}
 .ad-bars small{font-size:11px}
 .ad-dist{justify-content:space-evenly;min-height:145px;flex-wrap:wrap}
-.ad-dist>div:first-child{width:112px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#f89252 var(--share),var(--ad-rule) 0);padding:10px}
+.ad-dist>div:first-child{width:112px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ad-blue) var(--share),var(--ad-rule) 0);padding:10px}
 .ad-dist b:first-child{display:block}
 .ad-dist>div:first-child b{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--ad-card);font-size:22px}
 .ad-event,.ad-task,.ad-cat{width:100%;padding:13px 0;border-top:1px solid var(--ad-rule);font-size:13px;text-align:left}
@@ -3710,7 +3710,7 @@ var PanelModule = (() => {
       ] }, k)) }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cal-pair", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: g.kind === "mb" ? "\u0418\u043D\u0432\u0435\u043D\u0442\u0430\u0440\u0438\u0437\u0430\u0446\u0438\u044F" : "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C", data: g.speed, unit: units[g.kind], color: "var(--ad)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: "\u041F\u0438\u043A\u043E\u0432\u0430\u044F \u0442\u0435\u043C\u043F\u0435\u0440\u0430\u0442\u0443\u0440\u0430", data: g.temp, unit: "\xB0C", color: "var(--ad-orange)" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: "\u041F\u0438\u043A\u043E\u0432\u0430\u044F \u0442\u0435\u043C\u043F\u0435\u0440\u0430\u0442\u0443\u0440\u0430", data: g.temp, unit: "\xB0C", color: "var(--ad-blue)" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { children: [
         "\u0412 \u0440\u0430\u0441\u0447\u0451\u0442\u0435 \u043E\u0434\u043D\u0430 \u043C\u0435\u0434\u0438\u0430\u043D\u0430 \u043D\u0430 \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440. \u041C\u0435\u0436\u0434\u0443 P10 \u0438 P90 \u043B\u0435\u0436\u0430\u0442 \u0446\u0435\u043D\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0435 80% \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439. \u0423\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432 \u0432\u044B\u0431\u043E\u0440\u043A\u0435 \xB7 ",
@@ -3725,7 +3725,7 @@ var PanelModule = (() => {
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "\u041E\u0434\u0438\u043D \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440 \u043C\u043E\u0433 \u0443\u0447\u0430\u0441\u0442\u0432\u043E\u0432\u0430\u0442\u044C \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0440\u0430\u0437. \u041F\u043E\u043A\u0430\u0437\u0430\u043D\u044B \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u0435 \u043F\u0440\u043E\u0433\u043E\u043D\u044B, \u043E\u043D\u0438 \u043D\u0435 \u0443\u0447\u0430\u0441\u0442\u0432\u0443\u044E\u0442 \u0432 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0438 \u043F\u043E\u0440\u043E\u0433\u043E\u0432." }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cal-pair", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: "\u041F\u0440\u043E\u0433\u043E\u043D\u044B", unit: units[g.kind], data: g.exploratory.speed, color: "var(--ad)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: "\u0422\u0435\u043C\u043F\u0435\u0440\u0430\u0442\u0443\u0440\u0430", unit: "\xB0C", data: g.exploratory.temp, color: "var(--ad-orange)" })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Chart, { title: "\u0422\u0435\u043C\u043F\u0435\u0440\u0430\u0442\u0443\u0440\u0430", unit: "\xB0C", data: g.exploratory.temp, color: "var(--ad-blue)" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { children: [
