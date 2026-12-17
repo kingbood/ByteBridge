@@ -1,16 +1,24 @@
 bb-story{
   --bb-paper:#fff;--bb-ink:#1f73c2;--bb-copy:#143857;--bb-secondary:#405d79;
   --bb-line:#1f73c233;--bb-glow:#b8d7f6;--bb-dots:#1f73c27d;--bb-hover:#145b9d;
-  display:block;color:var(--bb-ink);background:var(--bb-paper);border-radius:22px;overflow:clip;color-scheme:light
+  display:block;color:var(--bb-ink);background:transparent;overflow:clip;color-scheme:light
 }
 html.dark bb-story{
   --bb-paper:#000;--bb-ink:#fff;--bb-copy:#f7f7f7;--bb-secondary:#c4c4c4;
-  --bb-line:#ffffff38;--bb-glow:#1b1b1b;--bb-dots:#ffffff70;--bb-hover:#dedede;
+  --bb-line:#ffffff38;--bb-dots:#ffffff70;--bb-hover:#dedede;
   color-scheme:dark
 }
-.bb-step{display:flex;align-items:center;min-height:clamp(580px,83svh,940px);position:relative;isolation:isolate;padding:4% 4.5%;gap:3%;background:radial-gradient(ellipse at 22% 50%,var(--bb-glow),transparent 50%);border-bottom:1px solid var(--bb-line)}
-.bb-step:nth-child(even){flex-direction:row-reverse;background:radial-gradient(ellipse at 77% 50%,var(--bb-glow),transparent 50%)}
-.bb-step:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--bb-dots) .75px,transparent 1px) 0 0/47px 71px,radial-gradient(var(--bb-dots) .65px,transparent 1px) 5px 17px/81px 97px;opacity:.48;mask-image:linear-gradient(90deg,black,transparent 72%)}
+.bb-step{display:flex;align-items:center;min-height:clamp(580px,83svh,940px);position:relative;isolation:isolate;padding:4% 4.5%;gap:3%;--glow-position:22% 50%;--glow-end:50%}
+.bb-step:nth-child(even){flex-direction:row-reverse;--glow-position:77% 50%}
+/* Fade only the glow. Text and the particle canvas stay at full opacity. */
+.bb-step::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+  background:radial-gradient(ellipse at var(--glow-position),var(--bb-glow),transparent var(--glow-end));
+  mask-image:linear-gradient(to right,transparent,#000 13% 87%,transparent),linear-gradient(to bottom,transparent,#000 12% 88%,transparent);
+  mask-composite:intersect;
+}
+html.dark .bb-step::after{content:none}
+.bb-step:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--bb-dots) .75px,transparent 1px) 0 0/47px 71px,radial-gradient(var(--bb-dots) .65px,transparent 1px) 5px 17px/81px 97px;opacity:.48;mask-image:linear-gradient(90deg,transparent,black 10%,transparent 72%)}
 .bb-step:nth-child(even):before{transform:scaleX(-1)}
 .bb-art{position:relative;width:52%;aspect-ratio:1/1}
 bb-cloud,bb-cloud canvas{display:block;width:100%;height:100%}
@@ -43,7 +51,7 @@ bb-story .bb-copy h1,bb-story .bb-copy h2{color:var(--bb-ink);margin:24px 0;font
 bb-story :focus-visible{outline:2px solid var(--bb-ink);outline-offset:4px}
 bb-story+.aboutpage{margin:38px auto;max-width:800px}
 @media(max-width:800px){
-.bb-step,.bb-step:nth-child(even){flex-direction:column;min-height:0;padding:20px 6% 40px;background:radial-gradient(ellipse at 50% 20%,var(--bb-glow),transparent 55%)}
+.bb-step,.bb-step:nth-child(even){flex-direction:column;min-height:0;padding:20px 6% 40px;--glow-position:50% 20%;--glow-end:55%}
 .bb-art{width:min(100%,420px)}
 .bb-copy{width:100%}
 bb-story .bb-copy h1,bb-story .bb-copy h2{margin:16px 0;font-size:10vw}
