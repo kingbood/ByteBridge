@@ -3212,6 +3212,15 @@ globalThis.BBRecovery=(()=>{
 .bb-saved-test small,.bb-saved-test details div{color:var(--muted);font-size:13px;line-height:1.55}
 .bb-saved-test summary{cursor:pointer;font-weight:700;padding:6px 0}
 .bb-saved-test button{margin-top:5px;width:100%}
+</style><style>.bb-advice{margin:18px 0 0;padding:16px 0 10px;border-top:1px solid var(--line);font-size:14px;line-height:1.48;text-align:left;overflow-wrap:anywhere;min-width:0}
+.bb-advice h3{margin:0 0 12px;font-size:18px;line-height:1.2;letter-spacing:-.4px}
+.bb-advice strong{display:flex;align-items:center;gap:8px;font-size:15px}
+.bb-advice strong:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#eda52c}
+.bb-advice.ok strong:before{background:#27b873}.bb-advice.bad strong:before{background:#ec524b}
+.bb-advice p,.bb-advice li{margin:8px 0 0;font-size:inherit;line-height:inherit;color:inherit}
+.bb-advice summary{font-weight:650;cursor:pointer;padding:12px 0 4px}
+.bb-advice summary:hover{text-decoration:underline;text-underline-offset:3px}
+.bb-advice ul{padding-left:19px;margin:0}
 </style></head>
 <body>
 <p class="local-demo">Локальная демоверсия · Пробные заказы и сборки сохраняются в этом браузере</p>
@@ -4015,6 +4024,83 @@ function ModelReview({p,busy,update}){
       onClick:()=>update("confirmModel",p.id,{token:review.token})},"Подтвердить модель"));
 }
 
+// Display only. The existing condition and load rules remain authoritative.
+function bbBuyerAdvice(p,scoreReport,loadReport,now=Date.now()){
+  const r=p.hardwareCheck,k=p.cat,v=r?.values||{},f=r?.facts||{},t=r?.peaks||{};
+  const tips={
+    gpu:"Сверьте модель и объём памяти с объявлением. Если в игре появляются полосы, мерцание или вылеты, отложите покупку.",
+    cpu:"Уточните модель своей материнской платы и проверьте список поддерживаемых процессоров на сайте производителя. Иногда требуется обновить BIOS.",
+    ram:"Проверьте тип памяти, например DDR4 или DDR5. Убедитесь, что все планки вместе определяются и компьютер видит весь объём.",
+    ssd:"Проверьте, подходит ли разъём вашего компьютера. Попросите свежие данные о состоянии диска и уточните, сколько данных уже записано.",
+    hdd:"Попросите полную проверку чтения и свежий отчёт о состоянии диска. Если диск щёлкает или пропадает из системы, отложите покупку.",
+    mb:"Попросите фото контактов процессора крупным планом. При получении проверьте слоты памяти, USB, сеть и звук.",
+    psu:"Сверьте модель, мощность и комплект кабелей. Не вскрывайте блок питания. Если есть сомнения, обратитесь в сервис."
+  };
+  const mobile=k==="gpu"&&/\b(?:(?:GT|GTX)\s*\d{3}M(?:X)?|Laptop GPU|Max-Q)\b/i.test(r?.model||p.name);
+  const tip=mobile?"Это мобильная видеокарта. Уточните, что продаётся вместе с ней. Для обычного настольного компьютера она не подходит.":tips[k]||"Сверьте модель, комплект и состояние с фотографиями. Уточните совместимость с вашим компьютером.";
+  function result(tone,title,reason,action=tip,details=[]){return {tone,title,reason,action,details}}
+  if(p.invalidSignature)return result("bad","Отложите покупку","Подлинность отчёта подтвердить не удалось.","Попросите продавца заново пройти проверку через объявление.");
+  if(p.modelReview||r&&r.kind!==k)return result("bad","Сначала уточните модель","Данные объявления и проверки расходятся.","Попросите фото маркировки и паспорт именно этого товара.");
+  if(!r)return result("check","Нужна проверка товара",p.report?"Для этого отчёта нет разбора показателей. Проверьте его вручную.":"Здесь нет результатов теста этого экземпляра. По примеру паспорта оценить товар нельзя.",tip);
+  const num=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:1});
+  const disk=k==="ssd"||k==="hdd";
+  const issue=[
+    [v.vramErrors>0,"Видеопамять вернула неверные данные."],
+    [v.dxErrors>0,"При построении изображения возникли ошибки."],
+    [v.ramErrors>0,"В оперативной памяти обнаружены ошибки."],
+    [disk&&[v.pending,v.uncorrectable,v.reallocated,v.mediaErrors,v.readErrors,v.criticalWarning].some(n=>n>0),"Есть предупреждения о состоянии накопителя. Возможны проблемы с чтением данных."],
+    [k==="ssd"&&v.percentageUsed>=100,"По оценке накопителя расчётный ресурс записи уже израсходован."],
+    [r.state==="fault"||r.errors>0||r.severity==="critical","Проверка выявила ошибку. По одному тесту нельзя установить её причину."]
+  ].find(pair=>pair[0]);
+  if(issue)return result("bad","Отложите покупку",issue[1],"Попросите продавца выяснить причину и показать повторный тест без ошибок.",[tip]);
+  if(r.state!=="completed"||r.errors!==0||r.severity==="review")return result("check","Нужна повторная проверка","Нет подтверждения, что товар прошёл весь тест без ошибок.","Попросите полный тест до оплаты.",[tip]);
+  let score,high=false;
+  try{score=scoreReport(r)?.score;if(k==="gpu")high=loadReport(r)?.status==="Подтверждена"}catch{score=null}
+  if(!Number.isFinite(score))return result("check","Недостаточно данных","По этому отчёту нельзя надёжно оценить состояние товара.","Запросите свежий полный тест.",[tip]);
+  const notes=[],details=[];
+  const add=(reason,action)=>notes.push({reason,action});
+  if(k==="cpu"||k==="gpu"||disk||k==="ram"){
+    const margins=[[v.stopC,t.temp,"по основному датчику"]];
+    if(k==="gpu")margins.push([v.hotspotStopC??92,t.hotspot,"в самой горячей точке чипа"],[v.vramStopC??88,t.memoryC,"по видеопамяти"]);
+    if(k==="ram")margins.push([65,t.memoryC,"по модулям памяти"]);
+    const m=margins.filter(([a,b])=>Number.isFinite(a)&&Number.isFinite(b)).sort(([a,b],[c,d])=>a-b-c+d)[0];
+    if(m&&m[0]-m[1]<10)add("Температура "+m[2]+" достигла "+num(m[1])+" °C. Порог тестера — "+num(m[0])+" °C.","Уточните, как охлаждали устройство. Попросите повторить проверку в обычных условиях.");
+  }
+  if((k==="gpu"||k==="cpu")&&v.rateChangePct< -10)add("К концу теста скорость снизилась на "+num(-v.rateChangePct)+" %. Причина пока неизвестна.","Уточните, повторяется ли замедление после прогрева.");
+  if(mobile)add("Судя по названию модели, это видеокарта для ноутбуков. Она не подходит для установки в обычный настольный компьютер.","Уточните, что именно продаётся. Если на фото отдельная карта, попросите снимок её маркировки и сверьте название модели.");
+  if(k==="gpu"&&!high)add((Number.isFinite(v.dxLoad)?"В среднем видеокарта была загружена на "+num(v.dxLoad)+" %. ":"")+"Длительная работа при нагрузке от 90 % не подтверждена.","Если берёте карту для игр, попросите показать её в нужной игре с вашим разрешением экрана.");
+  if(k==="gpu"||k==="ram"){
+    const size=k==="gpu"?v.vramBufferMiB:v.bufferMiB,capacity=Number(f[k==="gpu"?"VRAM, МиБ":"ОЗУ, МиБ"]);
+    if(size>0&&capacity>0&&size/capacity<.1)add("Тестер работал с блоком "+num(size)+" МиБ из "+num(capacity)+" МиБ. По размеру блока нельзя определить, сколько памяти проверено всего.","Попросите отдельную проверку памяти с указанием общего проверенного объёма.");
+    if(k==="ram"&&t.memoryC==null)details.push("Температура самих планок памяти неизвестна.");
+  }
+  if(k==="mb")add("Windows видит подключённые устройства, но тест не проверяет каждый разъём и контакт.",tip);
+  if(k==="ssd"&&v.percentageUsed==null)add("Остаток ресурса записи неизвестен.",tip);
+  if(k==="ssd"&&v.percentageUsed!=null){
+    const text="По оценке диска израсходовано "+num(v.percentageUsed)+" % ресурса записи. Точный срок службы по этому числу определить нельзя.";
+    if(v.percentageUsed>=50)add(text,"Сравните цену с новым диском и уточните остаток гарантии.");else details.push(text);
+  }
+  if(disk&&!(v.readCoveragePct>=100))add("Полное чтение всего накопителя не подтверждено. На других участках могут быть ошибки.",tip);
+  if(!Number.isFinite(r.finished)||now-r.finished>=604800000||r.finished>now+60000)add("Свежесть проверки за последние семь дней не подтверждена.","Попросите новый тест перед оплатой.");
+  if(score<60)add("Устройство получило низкую оценку по методике тестера.","Попросите продавца объяснить причины снижения балла и повторить проверку.");
+  if(!r.signed)add("У отчёта нет подписи сервера. Независимо подтвердить его происхождение нельзя.","При получении запустите сверку из заказа до подтверждения покупки.");
+  if(r.truncated||r.missingCount>0)details.push("Часть показателей отсутствует. Прочерк в паспорте не означает, что показатель в норме.");
+  if(notes.length){
+    const [main,...other]=notes;
+    return result("check","Сначала уточните детали",main.reason,main.action,[...other.map(n=>n.reason+" "+n.action),...details,...(notes.some(n=>n.action===tip)||mobile?[]:[tip])]);
+  }
+  return result("ok","Можно рассмотреть покупку","Тест завершён без ошибок. Это результат одной проверки, гарантий дальнейшей работы он не даёт.",tip,details);
+}
+function bbBuyerPanel(h,p,score,load){
+  if(p.state==="draft"&&!p.hardwareCheck)return null;
+  const a=bbBuyerAdvice(p,score,load);
+  return h("aside",{className:"bb-advice "+a.tone,"aria-label":"На что обратить внимание"},
+    h("h3",null,"На что обратить внимание"),
+    h("strong",null,a.title),h("p",null,a.reason),
+    h("p",null,a.action),
+    a.details.length>0&&h("details",null,h("summary",null,"Что ещё проверить"),h("ul",null,...a.details.map((item,key)=>h("li",{key},item)))));
+}
+
 function Detail({
  go,
   posting,
@@ -4121,7 +4207,7 @@ function Detail({
       onClick: () => update("publish", p.id)
     },
     "\u041E\u043F\u0443\u0431\u043B\u0438\u043A\u043E\u0432\u0430\u0442\u044C \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435"
-  ), canBuy && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bb-purchase" }, /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: checkout }, "\u041A\u0443\u043F\u0438\u0442\u044C \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439"), /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: addToCart }, /* @__PURE__ */ React.createElement(ShoppingCart, { size: 17 }), inCart ? "\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0435" : "\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443")), /* @__PURE__ */ React.createElement(Installments, { key: p.id, price: p.price })), /* @__PURE__ */ React.createElement(BBOrderSeller,{p,me,go}), canBuy && /* @__PURE__ */ React.createElement("div", { className: "product-contact" }, /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: () => contactSeller("\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C") }, "\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C"), /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: () => contactSeller("\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C") }, "\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C"))), /* @__PURE__ */ React.createElement("section", { className: "description" }, React.createElement("div",null,React.createElement("h2",null,"Описание"),React.createElement("div",{className:"bb-condition"},React.createElement("span",null,"Состояние со слов продавца")," ",p.condition||"Б/у")), /* @__PURE__ */ React.createElement("p", null, p.descr || (p.seller === "demo" ? "\u041F\u0440\u043E\u0434\u0430\u044E " + p.name + (p.spec ? " (" + p.spec + ")" : "") + ". \u041C\u043E\u0433\u0443 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0435 \u0438 \u043E\u0442\u0432\u0435\u0442\u0438\u0442\u044C \u043D\u0430 \u0432\u043E\u043F\u0440\u043E\u0441\u044B \u043F\u043E \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u0438. \u042D\u0442\u043E \u043F\u0440\u0438\u043C\u0435\u0440 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u0434\u043B\u044F \u0440\u0430\u0437\u0434\u0435\u043B\u0430 \xAB" + cats[p.cat] + "\xBB." : "\u041F\u0440\u043E\u0434\u0430\u0432\u0435\u0446 \u043D\u0435 \u0434\u043E\u0431\u0430\u0432\u0438\u043B \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435.")), p.index != null && slots.includes(p.cat) && /* @__PURE__ */ React.createElement("button", { className: "link bb-build", onClick: add }, /* @__PURE__ */ React.createElement(Box, { size: 18 }), "\u0412 \u0441\u0431\u043E\u0440\u043A\u0443"))), /* @__PURE__ */ React.createElement("div", { className: "rightcol", tabIndex: -1 }, p.invalidSignature ? /* @__PURE__ */ React.createElement("div", { role: "alert", className: "notice warn" }, "\u041F\u043E\u0434\u043F\u0438\u0441\u044C \u043E\u0442\u0447\u0451\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0430. \u0421\u0434\u0435\u043B\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430.") : !posting && mine && p.state === "draft" && !p.hardwareCheck ? null : tester || p.hardwareCheck ? /* @__PURE__ */ React.createElement(TesterCard, { p, toast }) : p.state === "draft" ? /* @__PURE__ */ React.createElement("section", { className: "panel stack" }, /* @__PURE__ */ React.createElement("h2", null, "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430"), p.cat === "gpu" && mine && /* @__PURE__ */ React.createElement(TestConnection, { id: p.id, purpose: "sale", db, update, busy, toast }), !(db.hardwareEnabled && p.cat === "gpu") && /* @__PURE__ */ React.createElement("p", null, "\u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0442\u0438\u043F\u0430 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0443\u044E\u0449\u0438\u0445 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0432 \u043A\u043B\u0438\u0435\u043D\u0442\u0435 \u043F\u043E\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430.")) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Passport, { p, toast }), /* @__PURE__ */ React.createElement(PassportLink, { p }), p.report && /* @__PURE__ */ React.createElement(ReportFacts, { report: p.report })))), contact && /* @__PURE__ */ React.createElement(
+  ), canBuy && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bb-purchase" }, /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: checkout }, "\u041A\u0443\u043F\u0438\u0442\u044C \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u043E\u0439"), /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: addToCart }, /* @__PURE__ */ React.createElement(ShoppingCart, { size: 17 }), inCart ? "\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0435" : "\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443")), /* @__PURE__ */ React.createElement(Installments, { key: p.id, price: p.price })), /* @__PURE__ */ React.createElement(BBOrderSeller,{p,me,go}), canBuy && /* @__PURE__ */ React.createElement("div", { className: "product-contact" }, /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: () => contactSeller("\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C") }, "\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u044C"), /* @__PURE__ */ React.createElement("button", { className: "secondary", onClick: () => contactSeller("\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C") }, "\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C"))), /* @__PURE__ */ React.createElement("section", { className: "description" }, React.createElement("div",null,React.createElement("h2",null,"Описание"),React.createElement("div",{className:"bb-condition"},React.createElement("span",null,"Состояние со слов продавца")," ",p.condition||"Б/у")), /* @__PURE__ */ React.createElement("p", null, p.descr || (p.seller === "demo" ? "\u041F\u0440\u043E\u0434\u0430\u044E " + p.name + (p.spec ? " (" + p.spec + ")" : "") + ". \u041C\u043E\u0433\u0443 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0435 \u0438 \u043E\u0442\u0432\u0435\u0442\u0438\u0442\u044C \u043D\u0430 \u0432\u043E\u043F\u0440\u043E\u0441\u044B \u043F\u043E \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u0438. \u042D\u0442\u043E \u043F\u0440\u0438\u043C\u0435\u0440 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u0434\u043B\u044F \u0440\u0430\u0437\u0434\u0435\u043B\u0430 \xAB" + cats[p.cat] + "\xBB." : "\u041F\u0440\u043E\u0434\u0430\u0432\u0435\u0446 \u043D\u0435 \u0434\u043E\u0431\u0430\u0432\u0438\u043B \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435.")), p.index != null && slots.includes(p.cat) && /* @__PURE__ */ React.createElement("button", { className: "link bb-build", onClick: add }, /* @__PURE__ */ React.createElement(Box, { size: 18 }), "\u0412 \u0441\u0431\u043E\u0440\u043A\u0443"))), /* @__PURE__ */ React.createElement("div", { className: "rightcol", tabIndex: -1 }, p.invalidSignature ? /* @__PURE__ */ React.createElement("div", { role: "alert", className: "notice warn" }, "\u041F\u043E\u0434\u043F\u0438\u0441\u044C \u043E\u0442\u0447\u0451\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0430. \u0421\u0434\u0435\u043B\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430.") : !posting && mine && p.state === "draft" && !p.hardwareCheck ? null : tester || p.hardwareCheck ? /* @__PURE__ */ React.createElement(TesterCard, { p, toast }) : p.state === "draft" ? /* @__PURE__ */ React.createElement("section", { className: "panel stack" }, /* @__PURE__ */ React.createElement("h2", null, "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430"), p.cat === "gpu" && mine && /* @__PURE__ */ React.createElement(TestConnection, { id: p.id, purpose: "sale", db, update, busy, toast }), !(db.hardwareEnabled && p.cat === "gpu") && /* @__PURE__ */ React.createElement("p", null, "\u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0442\u0438\u043F\u0430 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0443\u044E\u0449\u0438\u0445 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0432 \u043A\u043B\u0438\u0435\u043D\u0442\u0435 \u043F\u043E\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430.")) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Passport, { p, toast }), /* @__PURE__ */ React.createElement(PassportLink, { p }), p.report && /* @__PURE__ */ React.createElement(ReportFacts, { report: p.report })), bbBuyerPanel(React.createElement,p,Na,bbLoadSummary))), contact && /* @__PURE__ */ React.createElement(
     "dialog",
     {
       "aria-labelledby": "product-contact-title",
