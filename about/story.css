@@ -111,3 +111,12 @@ bb-story .bb-copy h1{word-spacing:.14em;letter-spacing:-.065em}
   }
   .site > header nav .header-actions > button svg { width: 21px; height: 21px; }
 }
+
+/* Listing-specific build action sits below seller contact controls. */
+.product-detail .buybox > .bb-build {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
