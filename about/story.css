@@ -120,3 +120,16 @@ bb-story .bb-copy h1{word-spacing:.14em;letter-spacing:-.065em}
   gap: 8px;
   margin-top: 12px;
 }
+
+/* Explicit replace and remove actions beside each selected part. */
+.entry > button.build-replace,
+.entry > button.build-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+}
