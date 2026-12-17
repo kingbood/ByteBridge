@@ -61,3 +61,18 @@ bb-story .bb-copy h1,bb-story .bb-copy h2{margin:16px 0;font-size:10vw}
 }
 bb-story .bb-copy h1{word-spacing:.14em;letter-spacing:-.065em}
 @media(max-width:800px){.bb-art{margin-bottom:26px}}
+
+/* Shared header actions: identical on every SPA screen. */
+.site > header nav button.sell,
+.site > header nav button.bb-theme {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink);
+}
+.site > header nav button.sell svg,
+.site > header nav button.bb-theme svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.25;
+}
