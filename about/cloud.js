@@ -75,7 +75,69 @@ export function model(which,density,lit=5){
    dot(x+cos(a)*r,sin(a)*r,22,rand()<.52?gold:sun,1.2)
   }
  }
- if(which===0){
+ if(which>=10&&which<=12){
+  // Open notebook. Build the lid in screen coordinates and pivot it at the hinge.
+  const charging=which===11,inspection=which===12
+  box(0,0,0,244,148,4,blue,.46,navy)
+  edge(0,0,1,242,146,pale,2)
+  edge(0,0,2,231,134,white,1.7)
+  flat(0,0,1,229,132,navy,.28,.7)
+  circle(0,70,3,1.3,sun,4)
+  if(charging){
+   edge(-4,0,4,98,48,white,4)
+   box(49,0,5,7,18,3,pale,3)
+   for(let j=0;j<4;j++)box(-39+j*23,0,5,16,34,2,j===3?navy:gold,2.2)
+  }else if(inspection){
+   for(let j=-1;j<=1;j++){
+    box(57*j,0,4,48,76,2,[blue,pale,gold][j+1],.98)
+    edge(57*j,0,5,48,76,white,1)
+   }
+  }else{
+   for(let r=38;r<42;r++)circle(0,0,4,r,r===41?white:blue,3)
+   for(let j=-3;j<=3;j++){
+    line(-22,1+j,6,-6,-15+j,6,gold,7,1.4)
+    line(-6,-15+j,6,24,16+j,6,sun,7,1.3)
+   }
+  }
+  for(let i=0;i<data.length;i+=8){
+   const y=data[i+1]+74,z=data[i+2]
+   data[i+1]=y*.984+z*.178-49
+   data[i+2]=-61-y*.178+z*.984
+  }
+  // Deck, keycaps and the recessed trackpad share a horizontal plane.
+  const start=data.length
+  box(0,0,0,244,157,9,blue,.56,navy)
+  edge(0,0,0,244,157,pale,2)
+  for(const s of [-1,1]){
+   box(87*s,75,4,37,5,6,gold,1.5)
+   for(let n=0;n<28;n++)line(109*s,59-n*3,1,116*s,59-n*3,1,pale,1.8)
+  }
+  for(let row=0;row<6;row++)for(let col=0;col<15;col++){
+   if(row===5&&col>3&&col<10)continue
+   const space=row===5&&col===3
+   const accent=inspection&&((row===2&&col===2)||(row===3&&col>0&&col<4))
+   box(-96.6+13.8*col+(space?34.5:0),57-row*14,2,space?81:11.8,11,2,accent?gold:navy,1.15,blue)
+   edge(-96.6+13.8*col+(space?34.5:0),57-row*14,2,space?81:11.8,11,pale,.82)
+  }
+  edge(-9,-47,1,76,42,inspection?gold:white,2.6)
+  flat(-9,-47,1,76,42,pale,.36)
+  for(let i=start;i<data.length;i+=8){
+   const y=data[i+1]
+   data[i+1]=data[i+2]-49
+   data[i+2]=17-y
+  }
+  for(const x of [-122,122]){
+   for(let j=0;j<13;j++)line(x,-51,-53+j*2,x,-56,-53+j*2,blue,3)
+   for(const z of [-14,6,29])line(x,-54,z,x,-54,z+12,pale,3)
+  }
+  if(charging){
+   box(-137,-53,-13,29,9,10,gold,2)
+   for(let j=0;j<45;j++){
+    const cord=t=>[-151-44*sin(t*2.7),-54,100*t-18]
+    line(...cord(j/45),...cord((j+1)/45),sun,6)
+   }
+  }
+ }else if(which===0){
   // GPU PCB, two fans, perforated bracket, PCIe edge, fins and faceted shroud.
   box(0,0,-13,233,108,4,navy,.29)
   box(-121,-4,12,4,140,38,pale,.63,blue)
