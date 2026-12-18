@@ -75,7 +75,132 @@ export function model(which,density,lit=5){
    dot(x+cos(a)*r,sin(a)*r,22,rand()<.52?gold:sun,1.2)
   }
  }
- if(which>=10&&which<=12){
+ // Laptop reference: a dual-blower board, two soldered BGA packages
+ // and a removable 260-contact DDR4 SO-DIMM. Not a desktop PCIe card.
+ function blower(x,r){
+  for(const [f,c] of [[1,blue],[.95,pale],[.88,blue],[.32,pale],[.26,gold]])
+   circle(x,0,9,r*f,c,2,1.3)
+  for(let blade=0;blade<43;blade++){
+   for(let i=0;i<r*2.7*density;i++){
+    const u=rand(),v=rand(),a=blade*TAU/43-.38*u*u+.035*v,d=r*(.33+.56*u)
+    dot(x+d*cos(a),d*sin(a),6+3*v,v>.75?white:blue,1,x)
+   }
+  }
+  for(let i=0;i<r*9*density;i++){
+   const a=rand()*TAU,d=.24*r*sqrt(rand())
+   dot(x+d*cos(a),d*sin(a),10,rand()<.3?sun:navy)
+  }
+  for(let k=-r*.77;k<r*.8;k+=1.55)
+   line(x+k,r,1,x+k,r+11,8,k%3<1?pale:blue,2)
+  box(x,r+6,3,r*1.65,11,4,navy,.4)
+ }
+ function tube(path,z){
+  for(let i=1;i<path.length;i++){
+   const [x,y]=path[i-1],[u,v]=path[i]
+   const n=hypot(u-x,v-y)
+   for(let k=0;k<14;k++){
+    const a=TAU*k/14,dx=2.6*cos(a)*(y-v)/n,dy=2.6*cos(a)*(u-x)/n
+    line(x+dx,y+dy,z+1.6*sin(a),u+dx,v+dy,z+1.6*sin(a),k===3?sun:k<7?gold:copper,1.25)
+   }
+  }
+ }
+ function packageBGA(x,y,w,h,dx,dy){
+  box(x,y,5,w,h,4,blue,.8,navy)
+  edge(x,y,5,w-2,h-2,pale,1.7)
+  for(let s of [-1,1]){
+   for(let i=-w*.4;i<w*.42;i+=5)
+    box(x+i,y+s*h*.416,6.6,2.4,1.4,1.3,i%3>1?gold:pale,2)
+   for(let j=-h*.31;j<h*.34;j+=5)
+    box(x+s*w*.41,y+j,6.6,1.6,2.3,1.3,pale,2)
+  }
+  box(x,y,8,dx,dy,3,navy,.92,pale)
+  edge(x,y,8,dx,dy,sun,2.8)
+  for(let i=-dx*.45;i<dx*.46;i+=3)
+   line(x+i,y-dy*.45,8,x+i,y+dy*.45,8,i>0?blue:pale,.85)
+  for(let i=0;i<6;i++)line(x-w/2+2,y-h/2+2+i,6,x-w/2+8-i,y-h/2+2+i,6,gold,4)
+ }
+ function traces(x,y,w,h){
+  for(let s of [-1,1])for(let i=-12;i<=12;i++){
+   const X=x+s*w,Y=y+i*h/13
+   line(X,Y,1,X+s*12,Y,1,blue,1.5)
+   line(X+s*12,Y,1,X+s*24,Y+i*.86,1,i%4?blue:gold,1.6)
+   circle(X+s*24,Y+i*.86,1,1,pale,1)
+  }
+ }
+ if(which===13){
+  // Irregular PCB with cut-outs for the blowers and the battery.
+  box(0,0,0,158,120,3,blue,.57,navy)
+  for(const s of [-1,1]){
+   box(109*s,-45,0,60,21,3,blue,.75)
+   box(134*s,-12,0,11,49,3,blue,.7)
+   blower(104*s,24)
+   for(let y of [-44,-21,0]){
+    box(135*s,y,8,15,14,8,pale,1)
+    line(143*s,y-5,4,143*s,y+5,4,gold,4)
+   }
+   for(let x of [65,119])bolt(x*s,-49,2,2.8)
+   for(let i=0;i<9;i++)box(s*(11+i*7),43,5,5,8,5,i%3?navy:pale,1.2)
+   box(34*s,5,6,40,34,6,copper,.9)
+   for(let a of [-1,1])for(let b of [-1,1])bolt(34*s+a*20,5+b*17,8,2)
+   for(let j=0;j<2;j++)tube([[34*s,1+j*8],[56*s,1+j*8],[82*s,27+j*8],[124*s,27+j*8]],10)
+   box(69*s,-25,4,12,35,3,navy,1.1)
+   for(let k=-40;k<-10;k+=2)line(65*s,k,4,73*s,k,4,sun,2)
+  }
+  tube([[-46,12],[46,12]],13)
+  for(let j=0;j<2;j++){
+   box(0,-24-18*j,4,89,16,3,navy,.9)
+   for(let k=-4;k<=4;k++)box(9*k,-24-18*j,6,7,10,2,blue,1.2)
+   pins(-40,-30-18*j,5,52,1.55,2,25)
+  }
+  for(let x=-70;x<=70;x+=35)box(x,56,4,20,7,4,pale,1)
+  box(0,-61,4,36,8,6,pale,1)
+ }else if(which===14){
+  // Mobile processor with an exposed rectangular die and solder joints.
+  box(0,0,0,220,122,4,navy,.48)
+  traces(0,0,69,32)
+  for(let x=-66;x<=66;x+=3)for(let y of [-45,45])circle(x,y,1,1.1,sun,2)
+  packageBGA(0,0,138,88,84,38)
+  for(let s of [-1,1]){
+   for(let x=-60;x<=60;x+=11)box(x,54*s,4,7,5,4,blue,1.2)
+   for(let y of [-46,46])bolt(99*s,y,2,5)
+  }
+ }else if(which===15){
+  // 69.6 × 30 mm aspect ratio, offset key, cut-outs for side clips.
+  const start=data.length
+  box(0,0,0,232,100,4,blue,.84,navy)
+  edge(0,0,1,230,98,pale,1.5)
+  for(let i=0;i<4;i++){
+   const x=-84+i*56
+   box(x,7,6,45,54,5,navy,1,pale)
+   edge(x,7,6,42,51,pale,1.6)
+   for(let j=-4;j<=4;j++)line(x+j*4,-21,1,x+j*4,-36,1,pale,1)
+   for(let j=-2;j<=2;j++)box(x+j*8,41,3,4,2,2,j?white:gold,1.8)
+   circle(x-16,28,7,1.4,sun,2)
+  }
+  pins(-111,-36,1,132,1.7,14,72)
+  let write=start
+  for(let i=start;i<data.length;i+=8){
+   if((abs(data[i]-13.9)<2.1&&data[i+1]<-33)||(abs(data[i])>110&&abs(data[i+1]-7)<5))continue
+   for(let k=0;k<8;k++)data[write++]=data[i+k]
+  }
+  data.length=write
+ }else if(which===16){
+  // GPU close-up: VRAM surrounds the package on the motherboard.
+  box(-39,0,0,172,140,4,blue,.45,navy)
+  box(83,-51,0,73,28,4,navy,.7)
+  traces(-40,0,41,30)
+  packageBGA(-40,0,76,76,42,42)
+  for(let s of [-1,1])for(let k of [-1,1]){
+   box(-40+18*k,53*s,5,30,20,5,navy,1.12,pale)
+   box(-40+54*s,18*k,5,20,30,5,navy,1.12,pale)
+   edge(-40+18*k,53*s,6,30,20,pale,1.45)
+   edge(-40+54*s,18*k,6,20,30,pale,1.45)
+   bolt(-40+44*k,44*s,4,3)
+  }
+  for(let j=-4;j<=4;j++)box(36,j*10,5,11,7,5,pale,.82)
+  blower(86,35)
+  for(let j=0;j<2;j++)tube([[-105,61+j*7],[-92,74+j*7],[24,74+j*7],[56,42+j*7],[116,42+j*7]],10)
+ }else if(which>=10&&which<=12){
   // Open notebook. Build the lid in screen coordinates and pivot it at the hinge.
   const charging=which===11,inspection=which===12
   box(0,0,0,244,148,4,blue,.46,navy)
