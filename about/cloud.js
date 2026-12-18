@@ -7,7 +7,7 @@ export const poses=[ // pitch, yaw, roll, projected width and height in model un
 const {sin,cos,random:rand,PI,abs,sqrt,hypot,min,max}=Math, TAU=2*PI
 const white=[.90,.96,1],pale=[.58,.8,1],blue=[.21,.49,1],navy=[.09,.22,.52],
  gold=[1,.59,.19],sun=[1,.84,.52],copper=[.8,.33,.06]
-export function model(which,density,lit=5){
+export function model(which,density,lit=5,layer=""){
  const data=[]
  // Fourth coordinate is the rotation centre of a moving fan, zero for fixed parts.
  function dot(x,y,z,c,l=1,rotor=0){
@@ -127,7 +127,34 @@ export function model(which,density,lit=5){
    circle(X+s*24,Y+i*.86,1,1,pale,1)
   }
  }
- if(which===13){
+ if(which===17){
+  // Removable bottom shell and three battery cells, in board coordinates.
+  if(layer==="battery"){
+   for(let j=-1;j<=1;j++){
+    box(68*j,0,3,65,35,6,navy,.67)
+    edge(68*j,0,4,63,33,pale,1)
+    for(let k=0;k<4;k++)line(68*j-19,9-k*4,5,68*j+8-k*3,9-k*4,5,blue,2)
+   }
+   box(0,19,3,26,4,4,gold,2)
+  }else{
+   box(0,0,0,244,157,3,navy,.37)
+   edge(0,0,0,244,157,pale,2)
+   for(let a of [-1,1]){
+    for(let b of [-1,1])bolt(113*a,69*b,1)
+    for(let i=-12;i<=12;i++)line(80*a+i*2,8,1,80*a+i*2,42,1,blue,1.8)
+   }
+  }
+ }else if(which===13){
+  function coolerSide(s){
+    box(34*s,5,6,40,34,6,copper,.9)
+    for(let a of [-1,1])for(let b of [-1,1])bolt(34*s+a*20,5+b*17,8,2)
+    for(let j=0;j<2;j++)tube([[34*s,1+j*8],[56*s,1+j*8],[82*s,27+j*8],[124*s,27+j*8]],10)
+  }
+  if(layer==="cooler"){
+   for(const s of [-1,1])coolerSide(s)
+   tube([[-46,12],[46,12]],13)
+   return new Float32Array(data)
+  }
   // Irregular PCB with cut-outs for the blowers and the battery.
   box(0,0,0,158,120,3,blue,.57,navy)
   for(const s of [-1,1]){
@@ -140,12 +167,11 @@ export function model(which,density,lit=5){
    }
    for(let x of [65,119])bolt(x*s,-49,2,2.8)
    for(let i=0;i<9;i++)box(s*(11+i*7),43,5,5,8,5,i%3?navy:pale,1.2)
-   box(34*s,5,6,40,34,6,copper,.9)
-   for(let a of [-1,1])for(let b of [-1,1])bolt(34*s+a*20,5+b*17,8,2)
-   for(let j=0;j<2;j++)tube([[34*s,1+j*8],[56*s,1+j*8],[82*s,27+j*8],[124*s,27+j*8]],10)
+   if(layer!=="pcb")coolerSide(s)
    box(69*s,-25,4,12,35,3,navy,1.1)
    for(let k=-40;k<-10;k+=2)line(65*s,k,4,73*s,k,4,sun,2)
   }
+  if(layer==="pcb")return new Float32Array(data)
   tube([[-46,12],[46,12]],13)
   for(let j=0;j<2;j++){
    box(0,-24-18*j,4,89,16,3,navy,.9)
@@ -186,9 +212,11 @@ export function model(which,density,lit=5){
   data.length=write
  }else if(which===16){
   // GPU close-up: VRAM surrounds the package on the motherboard.
+  if(layer!=="chip"){
   box(-39,0,0,172,140,4,blue,.45,navy)
   box(83,-51,0,73,28,4,navy,.7)
   traces(-40,0,41,30)
+  }
   packageBGA(-40,0,76,76,42,42)
   for(let s of [-1,1])for(let k of [-1,1]){
    box(-40+18*k,53*s,5,30,20,5,navy,1.12,pale)
@@ -197,6 +225,7 @@ export function model(which,density,lit=5){
    edge(-40+54*s,18*k,6,20,30,pale,1.45)
    bolt(-40+44*k,44*s,4,3)
   }
+  if(layer==="chip")return new Float32Array(data)
   for(let j=-4;j<=4;j++)box(36,j*10,5,11,7,5,pale,.82)
   blower(86,35)
   for(let j=0;j<2;j++)tube([[-105,61+j*7],[-92,74+j*7],[24,74+j*7],[56,42+j*7],[116,42+j*7]],10)
@@ -230,6 +259,8 @@ export function model(which,density,lit=5){
    data[i+2]=-61-y*.178+z*.984
   }
   // Deck, keycaps and the recessed trackpad share a horizontal plane.
+  if(layer==="lid")return new Float32Array(data)
+  if(layer==="deck")data.length=0
   const start=data.length
   box(0,0,0,244,157,9,blue,.56,navy)
   edge(0,0,0,244,157,pale,2)
