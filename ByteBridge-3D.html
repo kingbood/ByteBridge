@@ -425,7 +425,6 @@ body>header .brand span.software,#dialogTitle .brand span.software{
 #mode.siteReturn{border:1px solid currentColor;border-radius:20px;padding:6px 12px;cursor:pointer;background:transparent}#mode.siteReturn:hover{color:var(--ink)}
 html:not(.dark) #tour{--ice:#171b20;background:radial-gradient(ellipse at 75% 42%,#eeeef0,transparent 58%),#fff;color:#101318;color-scheme:light}
 html:not(.dark) #tour::backdrop{background:#fff}
-html:not(.dark) #tour .tour-cloud{filter:url("#bb-paper-ink")}
 html:not(.dark) #tour .sky{opacity:.42}
 html:not(.dark) #tour :is(.brand,.brand b,#tourBody,#tourNext){color:var(--ink)}
 html:not(.dark) #tour :is(button,#tourLabel,#tourDetail){color:#46505d}
@@ -546,12 +545,7 @@ html:not(.dark) #tourNext:is(:hover,.last)>span{background:#171b20;color:white}
 </style>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
- <defs><filter id="bb-paper-ink" colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
-            <feColorMatrix values="0 -.27 -.16 0 .47   1 0 -1 0 0   0 0 0 0 0   0 0 0 1 0" />
-            <feColorMatrix values="1 .83 0 0 0   1 .31 0 0 .012   1 -.28 0 0 .035   0 0 0 1 0" />
-          </filter></defs>
-</svg>
+
 <div id="bootWait" class="bbWaiting" role="status" aria-label="Загрузка"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 74" fill="currentColor">
 <path fill-rule="evenodd" d="M1 1H25A20 20 0 0 1 39 36A21 21 0 0 1 25 73H1ZM52 1H77A20 20 0 0 1 90 36A21 21 0 0 1 77 73H52ZM62 11V31H77A10 10 0 0 0 77 11ZM62 42V63H77A10.5 10.5 0 0 0 77 42ZM8 21a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM8 53a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z"/>
 <g transform="translate(23 21)"><g class="bbFan"><circle r="3.6"/>
@@ -4877,6 +4871,7 @@ const reach=Math.sqrt(3), bend=.42/reach, drift=.076/reach
 const vertex=`
 attribute vec4 point, tint;
 uniform vec3 angle;
+uniform bool paper;
 uniform vec4 mouse;
 uniform vec2 size, center, lag;
 uniform float time, scale, pixel, pointSize, burst;
@@ -4904,7 +4899,13 @@ void main(){
  float brightness=.78+.12*sin(2.*time+seed*300.)+.16*touch;
  gl_Position=vec4((screen/size*2.-1.)*vec2(1.,-1.),0.,1.);
  gl_PointSize=max(1.,pixel*pointSize*(.66+seed*.91)*perspective*(1.+touch*.14));
- color=vec4(tint.rgb*brightness*(.97+p.z*.002),1.-smoothstep(.25,1.,burst));
+ vec3 rgb=tint.rgb*brightness*(.97+p.z*.002);
+ if(paper){
+  float ink=clamp(.47-.27*rgb.g-.16*rgb.b,.045,.45);
+  float warm=clamp(rgb.r-rgb.b,0.,1.);
+  rgb=vec3(ink)+vec3(0.,.012,.035)+warm*vec3(.83,.31,-.28);
+ }
+ color=vec4(rgb,1.-smoothstep(.25,1.,burst));
 }`
 const fragment=`
 precision mediump float;
@@ -4932,15 +4933,18 @@ function gpu(canvas,gl){
   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,offset)
  }
  const u={}
- for(const key of ['angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
+ for(const key of ['paper','angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
   u[key]=gl.getUniformLocation(program,key)
- gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE)
+ gl.enable(gl.BLEND)
  let n=0
  return {
   set(points){n=points.length/8;gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)},
   draw(v){
    gl.viewport(0,0,canvas.width,canvas.height)
    gl.clear(gl.COLOR_BUFFER_BIT)
+   const dst=v.paper?gl.ONE_MINUS_SRC_ALPHA:gl.ONE
+   gl.blendFuncSeparate(gl.SRC_ALPHA,dst,gl.ONE,dst)
+   gl.uniform1i(u.paper,v.paper?1:0)
    gl.uniform3f(u.angle,v.pitch,v.yaw,v.roll)
    gl.uniform4f(u.mouse,v.mx,v.my,v.power,v.radius)
    gl.uniform2f(u.lag,v.lagX,v.lagY)
@@ -4957,16 +4961,24 @@ function gpu(canvas,gl){
 // Older drivers without WebGL use the same positions and projection on Canvas2D.
 function software(canvas){
  const ctx=canvas.getContext('2d')
- let a,colors
+ let a,colors,inkColors
  return {
   set(points){
-   a=points;colors=[]
+   a=points;colors=[];inkColors=null
    for(let i=0;i<a.length;i+=8)colors.push('rgb('+[a[i+4],a[i+5],a[i+6]].map(c=>min(255,Math.round(c*260))).join(',')+')')
   },
   draw(v){
    const {w,h,pixel,cx,cy,scale,time,burst,pitch,yaw,roll,power,mx,my,radius,lagX,lagY}=v
    ctx.setTransform(pixel,0,0,pixel,0,0);ctx.clearRect(0,0,w,h)
-   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.87*(1-burst*burst)
+   if(v.paper&&!inkColors){
+    inkColors=[]
+    for(let i=0;i<a.length;i+=8){
+     const l=max(.045,.47-.27*a[i+5]-.16*a[i+6]),w=max(0,min(1,a[i+4]-a[i+6]))
+     inkColors.push('rgb('+[l+.83*w,l+.012+.31*w,l+.035-.28*w].map(c=>max(0,min(255,Math.round(c*255)))).join(',')+')')
+    }
+   }
+   const palette=v.paper?inkColors:colors
+   ctx.globalCompositeOperation=v.paper?'source-over':'lighter';ctx.globalAlpha=.87*(1-burst*burst)
    const a0=cos(pitch),a1=sin(pitch),b0=cos(yaw),b1=sin(yaw),c0=cos(roll),c1=sin(roll)
    const f0=cos(time*.58),f1=sin(time*.58),r2=radius*radius
    for(let i=0;i<a.length;i+=8){
@@ -4993,10 +5005,10 @@ function software(canvas){
      }
     }
     const size=v.pointSize*(.55+seed*.64)*(1+.18*touch)
-    ctx.fillStyle=colors[i/8];ctx.fillRect(px,py,size,size)
+    ctx.fillStyle=palette[i/8];ctx.fillRect(px,py,size,size)
    }
   },
-  dispose(){a=colors=null}
+  dispose(){a=colors=inkColors=null}
  }
 }
 // A single still layer on software-rendered PCs. No particle updates in the
@@ -5125,6 +5137,7 @@ window.startPresentation=(tour,lowMemory)=>{
   v.pitch=pitch+.052*sin(t*.71)+v.power*(v.my/v.h-.5)*.23
   v.yaw=yaw+.102*sin(t*.6)-v.power*(v.mx-v.cx)/v.w*.38
   v.roll=roll+.028*sin(t*.5)+.095*v.burst
+  v.paper=!document.documentElement.classList.contains("dark")
   renderer.draw(v)
   if(!reduced||switchTime>=0)schedule()
  }
@@ -5195,6 +5208,7 @@ window.startPresentation=(tour,lowMemory)=>{
   start=null
  })
  on(tour,'pointercancel',()=>{start=null;inside=false})
+ on(window,'storage',()=>{dirty=true;schedule()})
  on(document,'visibilitychange',schedule)
  on(motion,'change',()=>{dirty=true;schedule()})
  on(window,'resize',()=>{geometry();schedule()})

@@ -542,6 +542,7 @@ const reach=Math.sqrt(3), bend=.42/reach, drift=.076/reach
 const vertex=`
 attribute vec4 point, tint;
 uniform vec3 angle;
+uniform bool paper;
 uniform vec4 mouse;
 uniform vec2 size, center, lag;
 uniform float time, scale, pixel, pointSize, burst;
@@ -569,7 +570,13 @@ void main(){
  float brightness=.78+.12*sin(2.*time+seed*300.)+.16*touch;
  gl_Position=vec4((screen/size*2.-1.)*vec2(1.,-1.),0.,1.);
  gl_PointSize=max(1.,pixel*pointSize*(.66+seed*.91)*perspective*(1.+touch*.14));
- color=vec4(tint.rgb*brightness*(.97+p.z*.002),1.-smoothstep(.25,1.,burst));
+ vec3 rgb=tint.rgb*brightness*(.97+p.z*.002);
+ if(paper){
+  float ink=clamp(.47-.27*rgb.g-.16*rgb.b,.045,.45);
+  float warm=clamp(rgb.r-rgb.b,0.,1.);
+  rgb=vec3(ink)+vec3(0.,.012,.035)+warm*vec3(.83,.31,-.28);
+ }
+ color=vec4(rgb,1.-smoothstep(.25,1.,burst));
 }`
 const fragment=`
 precision mediump float;
@@ -597,15 +604,18 @@ export function gpu(canvas,gl){
   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,offset)
  }
  const u={}
- for(const key of ['angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
+ for(const key of ['paper','angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
   u[key]=gl.getUniformLocation(program,key)
- gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE)
+ gl.enable(gl.BLEND)
  let n=0
  return {
   set(points){n=points.length/8;gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)},
   draw(v){
    gl.viewport(0,0,canvas.width,canvas.height)
    gl.clear(gl.COLOR_BUFFER_BIT)
+   const dst=v.paper?gl.ONE_MINUS_SRC_ALPHA:gl.ONE
+   gl.blendFuncSeparate(gl.SRC_ALPHA,dst,gl.ONE,dst)
+   gl.uniform1i(u.paper,v.paper?1:0)
    gl.uniform3f(u.angle,v.pitch,v.yaw,v.roll)
    gl.uniform4f(u.mouse,v.mx,v.my,v.power,v.radius)
    gl.uniform2f(u.lag,v.lagX,v.lagY)
@@ -622,16 +632,24 @@ export function gpu(canvas,gl){
 // Older drivers without WebGL use the same positions and projection on Canvas2D.
 export function software(canvas){
  const ctx=canvas.getContext('2d')
- let a,colors
+ let a,colors,inkColors
  return {
   set(points){
-   a=points;colors=[]
+   a=points;colors=[];inkColors=null
    for(let i=0;i<a.length;i+=8)colors.push('rgb('+[a[i+4],a[i+5],a[i+6]].map(c=>min(255,Math.round(c*260))).join(',')+')')
   },
   draw(v){
    const {w,h,pixel,cx,cy,scale,time,burst,pitch,yaw,roll,power,mx,my,radius,lagX,lagY}=v
    ctx.setTransform(pixel,0,0,pixel,0,0);ctx.clearRect(0,0,w,h)
-   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.87*(1-burst*burst)
+   if(v.paper&&!inkColors){
+    inkColors=[]
+    for(let i=0;i<a.length;i+=8){
+     const l=max(.045,.47-.27*a[i+5]-.16*a[i+6]),w=max(0,min(1,a[i+4]-a[i+6]))
+     inkColors.push('rgb('+[l+.83*w,l+.012+.31*w,l+.035-.28*w].map(c=>max(0,min(255,Math.round(c*255)))).join(',')+')')
+    }
+   }
+   const palette=v.paper?inkColors:colors
+   ctx.globalCompositeOperation=v.paper?'source-over':'lighter';ctx.globalAlpha=.87*(1-burst*burst)
    const a0=cos(pitch),a1=sin(pitch),b0=cos(yaw),b1=sin(yaw),c0=cos(roll),c1=sin(roll)
    const f0=cos(time*.58),f1=sin(time*.58),r2=radius*radius
    for(let i=0;i<a.length;i+=8){
@@ -658,9 +676,9 @@ export function software(canvas){
      }
     }
     const size=v.pointSize*(.55+seed*.64)*(1+.18*touch)
-    ctx.fillStyle=colors[i/8];ctx.fillRect(px,py,size,size)
+    ctx.fillStyle=palette[i/8];ctx.fillRect(px,py,size,size)
    }
   },
-  dispose(){a=colors=null}
+  dispose(){a=colors=inkColors=null}
  }
 }
