@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; base-uri 'none'">
 <script>try {
-  document.documentElement.classList.toggle('dark',localStorage.getItem('bb.tester.theme')!=='light')
+  document.documentElement.classList.toggle('dark',(localStorage.getItem('bytebridge.guide.theme')||localStorage.getItem('bb.tester.theme'))!=='light')
 } catch {}
 </script>
 <title>ByteBridge Hardware Tester · Демо 3D</title>
@@ -83,7 +83,7 @@ dl{margin:10px 0}dl div{display:grid;grid-template-columns:45% 1fr;gap:8px;borde
 @media(min-width:771px) and (max-height:680px){.foot{padding:5px 0;font-size:11px}.monitor .line{margin-bottom:7px}.monitor{margin-top:8px}}
 :root{--blue:#006e6c;--soft:#ddf6f2;--bg:#edf3f5}
 .dark{--bg:#080c11;--paper:#10161e;--ink:#f2f7fa;--muted:#a3b2c2;--line:#24303c;--blue:#6af4db;--soft:#123331;--green:#57e4be;--shade:#0001}
-.dark header{background:#0b1016}html:not(.dark) :is(header,#dialogTitle) .brand img{filter:invert(1)}.dark .brand span{font-weight:550}
+.dark header{background:#0b1016}html:not(.dark) :is(header,#dialogTitle,#tour) .brand img{filter:invert(1)}.dark .brand span{font-weight:550}
 .dark #mode{color:#c3ccd5}
 .brand b{letter-spacing:-.05em}
 .dark nav button.active:after{box-shadow:0 0 15px #1cecc566}
@@ -211,7 +211,7 @@ html:has(#tour[open]){overflow:hidden;overscroll-behavior:none}
  #tourTag{font-size:clamp(10px,1.55dvh,15px);margin-bottom:1.1dvh}
  #tourCopy p{max-width:38em;font-size:clamp(12px,min(3.75vw,1.84dvh),21px);line-height:1.43}
  #tourBody{margin-top:1.5dvh}#tourDetail{margin-top:.5em}
- #tourTabs{gap:1.6vw}#tourTabs button{width:9vw}
+ #tourTabs{gap:1vw}#tourTabs button{width:7.8vw}#tourTabs button:last-child{width:max(14vw,48px)}
  #tour #tourNext{gap:8px}#tourNext:not(.last) b{display:none}
  #tourNext.last b{font-size:12px}
  #tourNext.last+#tourTabs{display:none}
@@ -291,7 +291,7 @@ html:not(.dark) #gpuReadings small,html:not(.dark) .hudId{color:#516577}
 
 .brand b i{font-style:normal}
 html:not(.dark) :is(header,#dialogTitle) .brand b i{color:#1f73c2}
-html:not(.dark) :is(header,#dialogTitle) .brand img{filter:brightness(0) saturate(100%) invert(38%) sepia(89%) saturate(944%) hue-rotate(176deg) brightness(89%) contrast(89%)}
+html:not(.dark) :is(header,#dialogTitle,#tour) .brand img{filter:brightness(0) saturate(100%) invert(38%) sepia(89%) saturate(944%) hue-rotate(176deg) brightness(89%) contrast(89%)}
 @media(min-width:901px){header .brand{gap:9px}header .brand img{height:35px}}
 
 .bbWaiting{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;z-index:5;color:#1f73c2}
@@ -423,6 +423,17 @@ body>header .brand span.software,#dialogTitle .brand span.software{
 .scenarioRow b.ok{color:var(--green)}
 .scenarioRow b.failed{color:var(--red)}
 #mode.siteReturn{border:1px solid currentColor;border-radius:20px;padding:6px 12px;cursor:pointer;background:transparent}#mode.siteReturn:hover{color:var(--ink)}
+html:not(.dark) #tour{--ice:#171b20;background:radial-gradient(ellipse at 75% 42%,#eeeef0,transparent 58%),#fff;color:#101318;color-scheme:light}
+html:not(.dark) #tour::backdrop{background:#fff}
+html:not(.dark) #tour .tour-cloud{filter:url("#bb-paper-ink")}
+html:not(.dark) #tour .sky{opacity:.42}
+html:not(.dark) #tour :is(.brand,.brand b,#tourBody,#tourNext){color:var(--ink)}
+html:not(.dark) #tour :is(button,#tourLabel,#tourDetail){color:#46505d}
+html:not(.dark) #tour :is(#tourNum,#tourTabs button[aria-current=step],button:hover,button:focus-visible){color:#8d4a0b}
+html:not(.dark) #tourTabs button:before{background:#c9cdd2}
+html:not(.dark) #tour #tourNum:after{background:#a25b18}
+html:not(.dark) #tour #tourTabs button[aria-current=step]:before{background:#a25b18;box-shadow:none}
+html:not(.dark) #tourNext:is(:hover,.last)>span{background:#171b20;color:white}
 </style>
 <style>#systemInfo{border:1px solid var(--line);border-radius:11px;padding:8px 13px;font-size:13px;white-space:nowrap}
 .historyLinks{display:flex;align-items:center;gap:14px}
@@ -534,7 +545,14 @@ body>header .brand span.software,#dialogTitle .brand span.software{
 }
 </style>
 </head>
-<body><div id="bootWait" class="bbWaiting" role="status" aria-label="Загрузка"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 74" fill="currentColor">
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+ <defs><filter id="bb-paper-ink" colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+            <feColorMatrix values="0 -.27 -.16 0 .47   1 0 -1 0 0   0 0 0 0 0   0 0 0 1 0" />
+            <feColorMatrix values="1 .83 0 0 0   1 .31 0 0 .012   1 -.28 0 0 .035   0 0 0 1 0" />
+          </filter></defs>
+</svg>
+<div id="bootWait" class="bbWaiting" role="status" aria-label="Загрузка"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 74" fill="currentColor">
 <path fill-rule="evenodd" d="M1 1H25A20 20 0 0 1 39 36A21 21 0 0 1 25 73H1ZM52 1H77A20 20 0 0 1 90 36A21 21 0 0 1 77 73H52ZM62 11V31H77A10 10 0 0 0 77 11ZM62 42V63H77A10.5 10.5 0 0 0 77 42ZM8 21a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM8 53a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z"/>
 <g transform="translate(23 21)"><g class="bbFan"><circle r="3.6"/>
 <path transform="rotate(0)" d="M-1 -4 Q4 -8 -3 -12.8 Q2 -14 7 -11 Q9 -5 3 -3Z"/>
@@ -4597,11 +4615,15 @@ const pages=[
   'Basic и Standard читают выборку. Pro отводит до 24 часов на полное чтение. Важные данные заранее сохраните на другом диске.'],
  ['HDD','Жёсткий диск','От теста','к сделке',
   'Тестер проверяет SMART и читает диск без записи. Basic и Standard проверяют выборку, Pro читает весь диск с лимитом в 24 часа.',
-  'После получения товара покупатель может повторить проверку из заказа и сверить доступные признаки детали с паспортом продавца.']
+  'После получения товара покупатель может повторить проверку из заказа и сверить доступные признаки детали с паспортом продавца.'],
+ ['Ноутбук','Ноутбук','Весь ноутбук','один паспорт',
+  'Тестер по очереди проверяет плату, накопители, процессор, память и графику. Результаты всех этапов попадают в один паспорт.',
+  'Экран, клавиши и тачпад проверьте вручную. В паспорте покупатель увидит, что вы проверили и где заметили неисправность.']
 ]
 const poses=[ // pitch, yaw, roll, projected width and height in model units
  [.41,-.49,-.33,258,203],[.72,-.28,.48,211,197],[.40,-.48,.35,254,182],
- [.43,.39,-.27,221,238],[.42,-.49,.34,252,174],[.53,-.42,-.40,209,221]
+ [.43,.39,-.27,221,238],[.42,-.49,.34,252,174],[.53,-.42,-.40,209,221],
+ [.46,-.44,-.06,260,211]
 ]
 const {sin,cos,random:rand,PI,abs,sqrt,hypot,min,max}=Math, TAU=2*PI
 const white=[.90,.96,1],pale=[.58,.8,1],blue=[.21,.49,1],navy=[.09,.22,.52],
@@ -4785,6 +4807,47 @@ function model(which,density){
   }
   circle(-108,0,2,9,sun,3,3)
   for(let i=0;i<10;i++)box(95,-23+i*5,6,11,3,4,i%2?pale:gold,1)
+ }else if(which===6){
+  // Open clamshell. The lid tilts back from the hinge in the XZ deck.
+  const lid=y=>-52-(y+32)*.17
+  const screen=(x,y,X,Y,c,n=2)=>line(x,y,lid(y),X,Y,lid(Y),c,n)
+  function rim(w,lo,hi,c){
+   for(const k of [-w,w])screen(k,lo,k,hi,c)
+   for(const y of [lo,hi])screen(-w,y,w,y,c)
+  }
+  rim(93,-32,88,white);rim(87,-23,81,blue)
+  for(let i=0;i<13000*density;i++){
+   const x=rand()*186-93,y=rand()*120-32
+   const frame=abs(x)>87||y>81||y< -23
+   dot(x,y,lid(y),frame?pale:blue,frame?1.25:.55)
+  }
+  circle(0,84,lid(84),1.4,sun,3)
+  // Live trace and reference grid on the display.
+  for(let y=-10;y<=70;y+=20)screen(-77,y,77,y,pale,.48)
+  const trace=[[-78,24],[-49,24],[-39,35],[-29,17],[-16,62],[-2,-3],[10,36],[19,24],[38,24],[46,32],[54,24],[78,24]]
+  for(let i=1;i<trace.length;i++)for(let d=-1;d<=1;d++){
+   const [x,y]=trace[i-1],[X,Y]=trace[i]
+   screen(x,y+d,X,Y+d,d?gold:sun,3)
+  }
+  function deck(x,z,w,h,c,n=1){
+   for(const a of [x,x+w])line(a,-32,z,a,-32,z+h,c,n)
+   for(const b of [z,z+h])line(x,-32,b,x+w,-32,b,c,n)
+  }
+  deck(-93,-52,186,121,white,2)
+  for(let i=0;i<8000*density;i++)dot(rand()*186-93,-33,rand()*121-52,blue,.83)
+  for(const x of [-93,93]){
+   line(x,-38,-52,x,-38,69,pale,2)
+   line(x*.87,-31,-51,x*.56,-31,-51,gold,4)
+   for(let z=-44;z<12;z+=17)line(x,-35,z,x,-35,z+10,gold,3)
+  }
+  line(-93,-38,69,93,-38,69,pale,2)
+  for(let r=0;r<6;r++)for(let k=0;k<15;k++){
+   const space=r===5&&k===4
+   deck(-81+k*11,-42+r*11,space?64:9,8,space?gold:pale,1.15)
+   if(space)k+=5
+  }
+  deck(-28,29,56,33,sun,1.6)
+  line(-27,-32,55,27,-32,55,pale)
  }else{
   box(0,0,-4,143,190,20,navy,.62,blue)
   edge(0,0,1,139,186,white,2)
@@ -4946,12 +5009,13 @@ window.hardwareParticleSky=(element,dark,tour=false)=>{
  cv.width=tour?1260:720;cv.height=tour?800:400
  let seed=762
  const next=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- const palette=dark?['#8fc7ff','#e0f3ff']:['#1586ef','#44baff']
+ const palette=dark?['#8fc7ff','#e0f3ff']:['#101318','#50545a','#ae6014']
  for(let i=0;i<(tour?1250:640);i++){
   const u=next(),v=next()-.5,r=next()**3,x=u*cv.width
   const y=tour?(v+.5)*cv.height:(.5-.22*sin((u-.5)*5.8)+v*(.22+v*v))*cv.height
   ctx.globalAlpha=(.24+.38*r)*(tour&&u<.44?.5:1)
-  ctx.fillStyle=palette[next()<.5?0:1]
+  const tone=next()
+  ctx.fillStyle=palette[!dark&&tone>.86?2:tone<.5?0:1]
   ctx.beginPath();ctx.arc(x,y,.45+.86*r,0,TAU);ctx.fill()
  }
  const sky='url('+cv.toDataURL()+')'
@@ -5012,7 +5076,7 @@ window.startPresentation=(tour,lowMemory)=>{
  }
  function describe(animate){
   const [,label,a,b,body,detail]=pages[scene]
-  el('tourNum').textContent=String(scene+1).padStart(2,'0')+' / 06'
+  el('tourNum').textContent=String(scene+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0')
   el('tourLabel').textContent=label
   title.replaceChildren(...[a,b].map(text=>{const s=document.createElement('span');s.textContent=text;return s}))
   title.setAttribute('aria-label',a+' '+b)
@@ -5774,6 +5838,12 @@ function theme(dark) {
  $('theme').title=dark?'Светлая тема':'Тёмная тема'
 }
 theme(document.documentElement.classList.contains('dark'))
+addEventListener('storage',e=>{
+ if(e.key!=='bytebridge.guide.theme')return
+ const dark=e.newValue!=='light'
+ theme(dark)
+ if(tour.open)window.hardwareParticleSky(tour.querySelector('.sky'),dark,true)
+})
 $('theme').onclick=()=>{
  const dark=!document.documentElement.classList.contains('dark')
  theme(dark)
@@ -6592,7 +6662,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -6686,7 +6756,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -6802,7 +6872,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
