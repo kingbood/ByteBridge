@@ -612,7 +612,7 @@ export function gpu(canvas,gl){
   set(points){n=points.length/8;gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)},
   draw(v){
    gl.viewport(0,0,canvas.width,canvas.height)
-   gl.clear(gl.COLOR_BUFFER_BIT)
+   if(!v.overlay)gl.clear(gl.COLOR_BUFFER_BIT)
    const dst=v.paper?gl.ONE_MINUS_SRC_ALPHA:gl.ONE
    gl.blendFuncSeparate(gl.SRC_ALPHA,dst,gl.ONE,dst)
    gl.uniform1i(u.paper,v.paper?1:0)
@@ -640,7 +640,7 @@ export function software(canvas){
   },
   draw(v){
    const {w,h,pixel,cx,cy,scale,time,burst,pitch,yaw,roll,power,mx,my,radius,lagX,lagY}=v
-   ctx.setTransform(pixel,0,0,pixel,0,0);ctx.clearRect(0,0,w,h)
+   ctx.setTransform(pixel,0,0,pixel,0,0);if(!v.overlay)ctx.clearRect(0,0,w,h)
    if(v.paper&&!inkColors){
     inkColors=[]
     for(let i=0;i<a.length;i+=8){

@@ -2572,7 +2572,7 @@ dialog.bb-lightbox{margin:auto;position:fixed;inset:0;background:transparent;col
 .jr-guide .jr-cover{padding:18px 0}
 .jr-guide .jr-cover,.jr-demo,.jr-pc{background:transparent}
 .jr-guide .jr-cover{position:relative}
-.jr-guide .jr-cover:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 68% 50%,#337ccb15,transparent 59%);mask-image:linear-gradient(90deg,transparent,#000 20% 76%,transparent)}
+.jr-guide .jr-cover:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 68% 50%,#38342e0e,transparent 59%);mask-image:linear-gradient(90deg,transparent,#000 20% 76%,transparent)}
 .dark .jr-guide .jr-cover:before{background:radial-gradient(ellipse at 64% 50%,#ffffff0b,transparent 60%);pointer-events:none}
 .jr-complete .jr-explain{border-left:2px solid var(--jr-blue);padding-left:14px;margin-top:18px;font-size:15px}
 .jr-explain small{display:block;color:var(--muted);margin-top:5px}
@@ -2585,8 +2585,8 @@ dialog.bb-lightbox{margin:auto;position:fixed;inset:0;background:transparent;col
 .jr-featured .jr-art,.jr-cards .jr-art{display:block;width:100%;aspect-ratio:24/13;overflow:hidden}
 .jr-art canvas{display:block;width:100%;height:auto;pointer-events:none}
 .jr-assembly-art{display:block;width:100%;height:auto}
-html:not(.dark) :is(.jr-art:not([data-ink]),.jr-demo,.jr-pc,bb-cloud) canvas,
-html:not(.dark) canvas:is(.jr-sky,.jr-assembly-art,.promo-sky){
+html:not(.dark) :is(.jr-art:not([data-ink]),bb-cloud) canvas,
+html:not(.dark) canvas.promo-sky{
  filter:url("#bb-paper-ink")
 }
 html:not(.dark) .site bb-story{--bb-glow:#e9e9e9;--bb-dots:#24262940}
