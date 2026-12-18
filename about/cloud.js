@@ -541,8 +541,9 @@ export function model(which,density,lit=5,layer=""){
 const reach=Math.sqrt(3), bend=.42/reach, drift=.076/reach
 const vertex=`
 attribute vec4 point, tint;
-uniform vec3 angle;
+uniform vec3 angle, cs, sn;
 uniform bool paper;
+uniform float opacity;
 uniform vec4 mouse;
 uniform vec2 size, center, lag;
 uniform float time, scale, pixel, pointSize, burst;
@@ -558,9 +559,11 @@ void main(){
  float theta=seed*892.19;
  vec3 jitter=vec3(cos(theta),sin(theta),sin(seed*211.));
  p+=jitter*(.32*sin(time*1.52+theta)+scatter*(42.+230.*fract(seed*17.)));
- p.yz=rotate(p.yz,angle.x);
- p.xz=rotate(p.xz,angle.y);
- p.xy=rotate(p.xy,angle.z+scatter*.57);
+ // Shared rotations are constant across all particles in a draw.
+ p.yz=vec2(p.y*cs.x-p.z*sn.x,p.y*sn.x+p.z*cs.x);
+ p.xz=vec2(p.x*cs.y-p.z*sn.y,p.x*sn.y+p.z*cs.y);
+ if(burst>0.)p.xy=rotate(p.xy,angle.z+scatter*.57);
+ else p.xy=vec2(p.x*cs.z-p.y*sn.z,p.x*sn.z+p.y*cs.z);
  float perspective=600./(600.-p.z);
  vec2 screen=center+scale*vec2(p.x,-p.y)*perspective;
  vec2 d=screen-mouse.xy-lag*fract(seed*17.);
@@ -576,7 +579,7 @@ void main(){
   float warm=clamp(rgb.r-rgb.b,0.,1.);
   rgb=vec3(ink)+vec3(0.,.012,.035)+warm*vec3(.83,.31,-.28);
  }
- color=vec4(rgb,1.-smoothstep(.25,1.,burst));
+ color=vec4(rgb,opacity*(1.-smoothstep(.25,1.,burst)));
 }`
 const fragment=`
 precision mediump float;
@@ -604,19 +607,22 @@ export function gpu(canvas,gl){
   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,offset)
  }
  const u={}
- for(const key of ['paper','angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
+ for(const key of ['opacity','cs','sn','paper','angle','mouse','lag','size','center','time','scale','pixel','pointSize','burst'])
   u[key]=gl.getUniformLocation(program,key)
  gl.enable(gl.BLEND)
  let n=0
  return {
-  set(points){n=points.length/8;gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)},
+  set(points,stream=false){n=points.length/8;gl.bufferData(gl.ARRAY_BUFFER,points,stream?gl.STREAM_DRAW:gl.STATIC_DRAW)},
   draw(v){
    gl.viewport(0,0,canvas.width,canvas.height)
    if(!v.overlay)gl.clear(gl.COLOR_BUFFER_BIT)
    const dst=v.paper?gl.ONE_MINUS_SRC_ALPHA:gl.ONE
    gl.blendFuncSeparate(gl.SRC_ALPHA,dst,gl.ONE,dst)
+   gl.uniform1f(u.opacity,v.opacity??1)
    gl.uniform1i(u.paper,v.paper?1:0)
-   gl.uniform3f(u.angle,v.pitch,v.yaw,v.roll)
+   gl.uniform3f(u.cs,cos(v.pitch),cos(v.yaw),cos(v.roll))
+   gl.uniform3f(u.sn,sin(v.pitch),sin(v.yaw),sin(v.roll))
+   if(v.burst)gl.uniform3f(u.angle,v.pitch,v.yaw,v.roll)
    gl.uniform4f(u.mouse,v.mx,v.my,v.power,v.radius)
    gl.uniform2f(u.lag,v.lagX,v.lagY)
    gl.uniform2f(u.size,v.w,v.h);gl.uniform2f(u.center,v.cx,v.cy)
@@ -632,24 +638,37 @@ export function gpu(canvas,gl){
 // Older drivers without WebGL use the same positions and projection on Canvas2D.
 export function software(canvas){
  const ctx=canvas.getContext('2d')
- let a,colors,inkColors
+ const strings=[]
+ let a,colors,inkColors,packed
  return {
   set(points){
-   a=points;colors=[];inkColors=null
-   for(let i=0;i<a.length;i+=8)colors.push('rgb('+[a[i+4],a[i+5],a[i+6]].map(c=>min(255,Math.round(c*260))).join(',')+')')
+   a=points;colors=inkColors=null
   },
   draw(v){
    const {w,h,pixel,cx,cy,scale,time,burst,pitch,yaw,roll,power,mx,my,radius,lagX,lagY}=v
    ctx.setTransform(pixel,0,0,pixel,0,0);if(!v.overlay)ctx.clearRect(0,0,w,h)
-   if(v.paper&&!inkColors){
-    inkColors=[]
-    for(let i=0;i<a.length;i+=8){
-     const l=max(.045,.47-.27*a[i+5]-.16*a[i+6]),w=max(0,min(1,a[i+4]-a[i+6]))
-     inkColors.push('rgb('+[l+.83*w,l+.012+.31*w,l+.035-.28*w].map(c=>max(0,min(255,Math.round(c*255)))).join(',')+')')
+   let palette=v.paper?inkColors:colors
+   if(!palette){
+    // Create only the palette in use. Reuse CSS strings when positions change.
+    const n=a.length/8
+    if(!packed||packed.length<n)packed=new Uint32Array(n)
+    palette=[]
+    for(let i=0,j=0;i<a.length;i+=8,j++){
+     let r=a[i+4]*260,g=a[i+5]*260,b=a[i+6]*260
+     if(v.paper){
+      const l=max(.045,.47-.27*a[i+5]-.16*a[i+6]),w=max(0,min(1,a[i+4]-a[i+6]))
+      r=(l+.83*w)*255;g=(l+.012+.31*w)*255;b=(l+.035-.28*w)*255
+     }
+     const key=(min(255,max(0,Math.round(r)))<<16)|(min(255,max(0,Math.round(g)))<<8)|min(255,max(0,Math.round(b)))
+     if(packed[j]!==key||!strings[j]){
+      strings[j]='#'+key.toString(16).padStart(6,'0')
+      packed[j]=key
+     }
+     palette.push(strings[j])
     }
+    if(v.paper)inkColors=palette;else colors=palette
    }
-   const palette=v.paper?inkColors:colors
-   ctx.globalCompositeOperation=v.paper?'source-over':'lighter';ctx.globalAlpha=.87*(1-burst*burst)
+   ctx.globalCompositeOperation=v.paper?'source-over':'lighter';ctx.globalAlpha=(v.opacity??1)*.87*(1-burst*burst)
    const a0=cos(pitch),a1=sin(pitch),b0=cos(yaw),b1=sin(yaw),c0=cos(roll),c1=sin(roll)
    const f0=cos(time*.58),f1=sin(time*.58),r2=radius*radius
    for(let i=0;i<a.length;i+=8){

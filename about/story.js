@@ -1,4 +1,4 @@
-import {gpu,software,model,poses} from "./cloud.js?v=courier";
+import {gpu,software,model,poses} from "./cloud.js?v=frames1";
 
 const {min,max,sin,cos,hypot,PI,random}=Math;
 const clamp=x=>max(0,min(1,x));
@@ -67,7 +67,7 @@ function sceneCloud(stage,changed){
       v.pitch=pitch+.052*sin(time*.71)+v.power*(v.my/v.h-.5)*.24;
       v.yaw=yaw+.102*sin(time*.6)-v.power*(v.mx-v.cx)/v.w*.38;
       v.roll=roll+.028*sin(time*.5)+.095*v.burst;
-      engine.draw(v);
+      v.paper=!document.documentElement.classList.contains("dark");engine.draw(v);
     },
     dispose(){canvas.onwebglcontextlost=null;engine.dispose();canvas.remove()}
   };
@@ -81,10 +81,10 @@ class AboutStory extends HTMLElement {
   const label=()=>{pause.textContent=paused?'▷  Запустить':'Ⅱ  Пауза';for(const n of nodes)n.style.animationPlayState=paused?'paused':'running'}
   label()
   pause.onclick=()=>{paused=!paused;label();request()}
-  const request=()=>{if(!frame)frame=requestAnimationFrame(draw)}
+  const request=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
   function draw(now){
    frame=0
-   if(!paused&&now-last<30){request();return}
+   if(!paused&&now-last<15){request();return}
    const dt=min(70,now-last);last=now
    if(!paused)t+=dt/1000
    let moving=false
@@ -108,9 +108,13 @@ class AboutStory extends HTMLElement {
   },{rootMargin:'80px'})
   const size=new ResizeObserver(entries=>{for(const e of entries)e.target.cloud?.resize();request()})
   for(const n of nodes){visible.observe(n);size.observe(n)}
+  const theme=new MutationObserver(request)
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
+  const wake=()=>{cancelAnimationFrame(frame);frame=0;request()}
+  document.addEventListener('visibilitychange',wake)
   addEventListener('scroll',request,{passive:true})
   this.cleanup=()=>{
-   visible.disconnect();size.disconnect();removeEventListener('scroll',request)
+   document.removeEventListener('visibilitychange',wake);theme.disconnect();visible.disconnect();size.disconnect();removeEventListener('scroll',request)
    cancelAnimationFrame(frame);for(const n of nodes){n.cloud?.dispose();n.cloud=null}
   }
  }
