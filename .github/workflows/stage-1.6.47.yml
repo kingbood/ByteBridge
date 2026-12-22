@@ -1,0 +1,31 @@
+name: Verify and stage Windows installer 1.6.47
+on:
+  push:
+    branches: [release-assets-1.6.47]
+    paths: ['.github/workflows/stage-1.6.47.yml']
+permissions: {}
+jobs:
+  stage:
+    if: github.repository == 'kingbood/ByteBridge' && github.ref == 'refs/heads/release-assets-1.6.47'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Download the published release and verify the pinned installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --max-time 240 --retry 2 -fsSL https://github.com/kingbood/ByteBridge-Tester/releases/download/v1.6.47/ByteBridge-Setup.exe -o ByteBridge-Setup.exe
+          echo 'f934861d8e9a3691cc5db895484751e9f3567fb8b653dfb5a77c753dc182fac2  ByteBridge-Setup.exe' | sha256sum --check
+          test "$(git hash-object ByteBridge-Setup.exe)" = 5163361054fd962dec4ee652dd8b7ca8abc67529
+      - name: Stage verified blob for the Pages commit without updating any refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import json,base64;print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("ByteBridge-Setup.exe","rb").read()).decode())))' > blob.json
+          sha=$(gh api --method POST repos/kingbood/ByteBridge/git/blobs --input blob.json --jq .sha)
+          echo "Staged $sha"
+          test "$sha" = 5163361054fd962dec4ee652dd8b7ca8abc67529
